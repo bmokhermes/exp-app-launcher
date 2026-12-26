@@ -151,12 +151,81 @@ a.folder:hover{transform:translateY(-10px) rotate(-1deg)}
 .pinmap-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:11px;color:#8a8471;padding:12px 4px 0}
 @media (max-width:640px){.pinmap{aspect-ratio:4/5;min-height:460px}.pin{width:128px}}
 
+
+/* ===== G: Boarding passes ===== */
+.passdesk{background:#cfc9b8;border-radius:18px;padding:26px 22px 10px}
+.pass{color:#2b2718;text-decoration:none;background:#fdfbf4;border:1px solid #d8d2c0;border-top:7px solid #0e7c86;border-radius:14px;display:flex;max-width:900px;margin:0 auto 18px;overflow:hidden;box-shadow:0 8px 20px rgba(60,50,20,.16)}
+.pass.c2{border-top-color:#c07f2a}.pass.c3{border-top-color:#5a7186}.pass.c4{border-top-color:#b0563a}
+a.pass{transition:transform .15s ease, box-shadow .15s ease}
+a.pass:hover{transform:translateX(5px);box-shadow:0 12px 26px rgba(60,50,20,.22)}
+.pass-main{flex:1;min-width:0;padding:16px 20px 14px}
+.pass-top{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#948d76}
+.pass-route{display:flex;align-items:baseline;gap:12px;margin:8px 0 4px;flex-wrap:wrap}
+.pass-from{font-family:var(--mono);font-size:13px;color:#948d76;letter-spacing:.1em}
+.pass-arrow{color:#b0563a;font-weight:700}
+.pass-dest{font-size:29px;font-weight:800;line-height:1.1}
+.pass-code{font-family:var(--mono);font-size:15px;font-weight:700;color:#0e7c86;letter-spacing:.06em}
+.pass-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:11px;color:#7c7663}
+.pass-meta b{display:block;font-family:var(--sans);font-size:13px;color:#2b2718;margin-top:2px;font-weight:600}
+.pass-stub{flex:none;width:158px;border-left:2px dashed #b9b29a;padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.barcode{height:42px;background:repeating-linear-gradient(90deg,#22201a 0 2px,transparent 2px 5px,#22201a 5px 6px,transparent 6px 11px,#22201a 11px 14px,transparent 14px 16px);border-radius:2px}
+.pass.demo .barcode{opacity:.35}
+.pass-seat{font-family:var(--mono);font-size:12px;color:#948d76;display:flex;justify-content:space-between}
+.pass-seat b{color:#2b2718;font-size:14px}
+.pass-stamp{align-self:flex-start;font-size:12px;font-weight:700;color:#0e7c86;border:2px solid #0e7c86;border-radius:4px;padding:2px 8px;transform:rotate(-4deg)}
+.pass.demo .pass-stamp{color:#948d76;border-color:#948d76}
+@media (max-width:640px){.pass-stub{width:104px}.pass-dest{font-size:22px}.barcode{height:32px}}
+
+/* ===== H: Vinyl crate ===== */
+.cratewrap{background:#241c15;border-radius:18px;padding:26px 26px 20px;color:#f0e6d2}
+.cratewrap h2{margin:0 0 4px;font-size:26px;font-weight:700}
+.cratewrap .sub{margin:0 0 26px;font-size:14px;color:#b3a184}
+.crate{position:relative;max-width:860px;margin:0 auto}
+.recs{display:flex;gap:14px;align-items:flex-end;padding:44px 18px 0}
+.rec{flex:1;position:relative}
+.rec .disc{position:absolute;left:50%;top:-14%;width:64%;aspect-ratio:1;border-radius:50%;background:#16130f;transform:translateX(-50%);transition:transform .25s ease;border:2px solid #000}
+.rec .disc::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--disc-c,#c07f2a)}
+.rec:hover .disc{transform:translateX(-50%) translateY(-16px) rotate(50deg)}
+.rec .sleeve{position:relative;z-index:1;aspect-ratio:1/1.06;border-radius:6px;padding:12px 12px 36px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s ease;color:#241c15}
+.rec:hover .sleeve{transform:translateY(-12px)}
+.rec .sart{font-family:var(--mono);font-size:10px;letter-spacing:.14em;opacity:.7}
+.rec .stitle{font-size:19px;font-weight:800;line-height:1.12}
+.rec .shape{align-self:flex-end;width:34px;height:34px;opacity:.85}
+.rec .shape.circle{border-radius:50%}
+.rec .shape.half{border-radius:0 0 34px 34px}
+.rec .shape.square{border-radius:5px}
+.s1c{background:#e5c15c}.s2c{background:#b9c9a8}.s3c{background:#a9bfd8}.s4c{background:#e0a184}
+.cratefront{position:relative;z-index:2;height:70px;margin:-26px 6px 0;border-radius:6px 6px 12px 12px;background:repeating-linear-gradient(#7d5f40 0 16px,#66492e 16px 22px);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:#e9dcc0;box-shadow:0 14px 22px rgba(0,0,0,.35)}
+.cratewrap .footline{font-family:var(--mono);font-size:11px;color:#8a7a5f;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:16px}
+@media (max-width:640px){.recs{flex-wrap:wrap}.rec{flex:0 0 46%}.cratefront{margin:12px 6px 0}}
+
+/* ===== I: Month calendar ===== */
+.calwrap{background:#fdfbf6;border:1px solid #ddd5bf;border-radius:16px;padding:22px 24px 16px}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.calhead h2{margin:0;font-size:24px;font-weight:700}
+.calhead .calnav{display:flex;gap:8px}
+.calhead .calnav button{width:40px;height:40px;border-radius:50%;border:1px solid #d5cdb2;background:#fff;font-size:17px;cursor:pointer;color:#5c5647}
+.calhead .calnav button:hover{background:#f1ebda}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid #e0d9c2;border-radius:8px;overflow:hidden}
+.caldow{background:#f1ebda;font-size:12px;font-weight:700;color:#7a7462;text-align:center;padding:8px 0;border-bottom:1px solid #e0d9c2}
+.calday{min-height:88px;border-bottom:1px solid #e7e1cb;border-left:1px solid #e7e1cb;padding:7px 8px;position:relative}
+.calday:nth-child(7n+1){border-left:0}
+.calday.blank{background:#f7f4ea}
+.calnum{font-family:var(--mono);font-size:12px;color:#9a937b}
+.calday.today .calnum{background:#c73e26;color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:700}
+.calday.today{background:#fdf3ec}
+.calchip{display:block;margin-top:6px;background:#fff;border:1px solid #e0d9c2;border-left:4px solid #0e7c86;border-radius:5px;padding:4px 7px;font-size:12px;font-weight:600;color:#2b2718;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.calchip:hover{background:#f1ebda}
+.calchip.demo{opacity:.65;font-weight:500}
+.calwrap .footline{font-family:var(--mono);font-size:11px;color:#8a8471;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
+@media (max-width:640px){.calday{min-height:66px;padding:5px}.calchip{font-size:10px;padding:3px 5px}.calwrap{padding:16px 12px 10px}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
 <body>
 <div class="switchbar">
-  <div class="t">開 App — Layout 概念稿<small>同一批捷徑，六個完全唔同嘅世界。「HKIA航班／六合彩」係示範資料，概念稿先用。</small></div>
+  <div class="t">開 App — Layout 概念稿<small>同一批捷徑，九個完全唔同嘅世界。「HKIA航班／六合彩」係示範資料，概念稿先用。</small></div>
   <div class="seg" role="group" aria-label="概念切換">
     <button type="button" data-go="a" aria-pressed="true">A 出發板</button>
     <button type="button" data-go="b" aria-pressed="false">B 路線圖</button>
@@ -164,6 +233,9 @@ a.folder:hover{transform:translateY(-10px) rotate(-1deg)}
     <button type="button" data-go="d" aria-pressed="false">D 撥號盤</button>
     <button type="button" data-go="e" aria-pressed="false">E 檔案架</button>
     <button type="button" data-go="f" aria-pressed="false">F 地圖圖釘</button>
+    <button type="button" data-go="g" aria-pressed="false">G 登機證</button>
+    <button type="button" data-go="h" aria-pressed="false">H 唱片行</button>
+    <button type="button" data-go="i" aria-pressed="false">I 月曆</button>
   </div>
 </div>
 <main>
@@ -287,18 +359,79 @@ a.folder:hover{transform:translateY(-10px) rotate(-1deg)}
     </div>
     <div class="pinmap-foot"><span>圖釘 = 捷徑入口</span><span>CONCEPT F — NOT DEPLOYED</span></div>
   </section>
+
+  <!-- G -->
+  <section class="stage" id="stage-g" aria-label="概念 G 登機證">
+    <p class="note">引擎：登機證。每一條捷徑係一張有穿孔存根、條碼同座位號嘅票，撳張票就登機。</p>
+    <div class="passdesk">
+      <a class="pass" href="https://bmokpy.github.io/bus-eta/">
+        <div class="pass-main"><div class="pass-top"><span>SHORTCUT AIR</span><span>ECONOMY</span></div>
+          <div class="pass-route"><span class="pass-from">HOME</span><span class="pass-arrow">→</span><span class="pass-dest">出行通HK</span><span class="pass-code">BUS·ETA</span></div>
+          <div class="pass-meta"><span>ROUTE<b>bmokpy.github.io/bus-eta</b></span><span>CLASS<b>常用</b></span><span>NOTE<b>巴士到站 · 路線規劃</b></span></div></div>
+        <div class="pass-stub"><div class="barcode"></div><div class="pass-seat"><span>SEAT</span><b>1A</b></div><span class="pass-stamp">常用</span></div>
+      </a>
+      <a class="pass c2" href="https://bmokhermes.github.io/exp-todo-list/">
+        <div class="pass-main"><div class="pass-top"><span>SHORTCUT AIR</span><span>ECONOMY</span></div>
+          <div class="pass-route"><span class="pass-from">HOME</span><span class="pass-arrow">→</span><span class="pass-dest">待辦</span><span class="pass-code">TO·DO</span></div>
+          <div class="pass-meta"><span>ROUTE<b>bmokhermes.github.io</b></span><span>CLASS<b>常用</b></span><span>NOTE<b>個人待辦清單</b></span></div></div>
+        <div class="pass-stub"><div class="barcode"></div><div class="pass-seat"><span>SEAT</span><b>1B</b></div><span class="pass-stamp">常用</span></div>
+      </a>
+      <div class="pass c3 demo">
+        <div class="pass-main"><div class="pass-top"><span>SHORTCUT AIR</span><span>STANDBY</span></div>
+          <div class="pass-route"><span class="pass-from">HOME</span><span class="pass-arrow">→</span><span class="pass-dest">HKIA航班</span><span class="pass-code">HKG</span></div>
+          <div class="pass-meta"><span>ROUTE<b>未有公開網址（示範）</b></span><span>CLASS<b>示範</b></span></div></div>
+        <div class="pass-stub"><div class="barcode"></div><div class="pass-seat"><span>SEAT</span><b>--</b></div><span class="pass-stamp">示範</span></div>
+      </div>
+      <div class="pass c4 demo">
+        <div class="pass-main"><div class="pass-top"><span>SHORTCUT AIR</span><span>STANDBY</span></div>
+          <div class="pass-route"><span class="pass-from">HOME</span><span class="pass-arrow">→</span><span class="pass-dest">六合彩紀錄</span><span class="pass-code">MK6</span></div>
+          <div class="pass-meta"><span>ROUTE<b>未有公開網址（示範）</b></span><span>CLASS<b>示範</b></span></div></div>
+        <div class="pass-stub"><div class="barcode"></div><div class="pass-seat"><span>SEAT</span><b>--</b></div><span class="pass-stamp">示範</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- H -->
+  <section class="stage" id="stage-h" aria-label="概念 H 唱片行">
+    <p class="note">引擎：二手唱片店木箱。捷徑係唱片封套，hover 抽起張碟；用手指（手機長撳無 hover）就直接撳封套。</p>
+    <div class="cratewrap">
+      <h2>捷徑唱片行</h2>
+      <p class="sub">dig in the crate — 撳一張封套，播嗰隻碟。</p>
+      <div class="crate">
+        <div class="recs">
+          <a class="rec" href="https://bmokpy.github.io/bus-eta/" style="--disc-c:#c07f2a" aria-label="出行通HK"><span class="disc"></span><span class="sleeve s1c"><span class="sart">SHORTCUT RECORDS · 33⅓</span><span class="shape circle" style="background:#241c15"></span><span class="stitle">出行通HK</span></span></a>
+          <a class="rec" href="https://bmokhermes.github.io/exp-todo-list/" style="--disc-c:#5a7186" aria-label="待辦"><span class="disc"></span><span class="sleeve s2c"><span class="sart">SHORTCUT RECORDS · 33⅓</span><span class="shape half" style="background:#241c15"></span><span class="stitle">待辦</span></span></a>
+          <div class="rec" style="--disc-c:#b0563a" aria-label="HKIA航班（示範）"><span class="disc"></span><span class="sleeve s3c"><span class="sart">DEMO PRESSING</span><span class="shape square" style="background:#241c15"></span><span class="stitle">HKIA航班</span></span></div>
+          <div class="rec" style="--disc-c:#0e7c86" aria-label="六合彩紀錄（示範）"><span class="disc"></span><span class="sleeve s4c"><span class="sart">DEMO PRESSING</span><span class="shape circle" style="background:#241c15"></span><span class="stitle">六合彩紀錄</span></span></div>
+        </div>
+        <div class="cratefront">SHORTCUT RECORDS — ALL TITLES</div>
+      </div>
+      <div class="footline"><span>hover 抽碟 · 撳封套直達</span><span>CONCEPT H — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- I -->
+  <section class="stage" id="stage-i" aria-label="概念 I 月曆">
+    <p class="note">引擎：掛牆月曆。捷徑釘喺日子格度，紅圈係真今日；撳 ‹ › 轉月，格入面嘅 chip 撳得入去。</p>
+    <div class="calwrap">
+      <div class="calhead"><h2 id="calTitle">月曆</h2>
+        <div class="calnav"><button type="button" id="calPrev" aria-label="上個月">‹</button><button type="button" id="calNext" aria-label="下個月">›</button></div></div>
+      <div class="calgrid" id="calGrid"></div>
+      <div class="footline"><span>● 今日會自動標示 · chip 撳得入</span><span>CONCEPT I — NOT DEPLOYED</span></div>
+    </div>
+  </section>
 </main>
 <script>
 (function(){
   var btns=[].slice.call(document.querySelectorAll('[data-go]'));
   function go(id){
     btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.go===id));});
-    ['a','b','c','d','e','f'].forEach(function(k){document.getElementById('stage-'+k).classList.toggle('active', k===id);});
+    ['a','b','c','d','e','f','g','h','i'].forEach(function(k){document.getElementById('stage-'+k).classList.toggle('active', k===id);});
     if(location.hash !== '#'+id) history.replaceState(null,'','#'+id);
   }
   btns.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go);});});
   var h=(location.hash||'#a').slice(1);
-  if(['a','b','c','d','e','f'].indexOf(h)>=0 && h!=='a') go(h);
+  if(['a','b','c','d','e','f','g','h','i'].indexOf(h)>=0 && h!=='a') go(h);
   [].forEach.call(document.querySelectorAll('.dkey'), function(k){
     k.addEventListener('click', function(){
       var scr=document.getElementById('dialScreen');
@@ -310,6 +443,35 @@ a.folder:hover{transform:translateY(-10px) rotate(-1deg)}
       }
     });
   });
+  /* --- Concept I calendar (real month grid; entries pinned to day numbers) --- */
+  var calEntries = {5:{n:'出行通HK',href:'https://bmokpy.github.io/bus-eta/',c:'#0e7c86'},
+                    12:{n:'待辦',href:'https://bmokhermes.github.io/exp-todo-list/',c:'#c07f2a'},
+                    19:{n:'HKIA航班 · 示範',href:'',c:'#5a7186'},
+                    26:{n:'六合彩 · 示範',href:'',c:'#b0563a'}};
+  var calOff = 0;
+  function renderCal(){
+    var base = new Date(); base.setDate(1); base.setMonth(base.getMonth()+calOff);
+    var y = base.getFullYear(), m = base.getMonth();
+    var el = document.getElementById('calGrid'); if(!el) return;
+    document.getElementById('calTitle').textContent = y+' 年 '+(m+1)+' 月';
+    var first = (base.getDay()+6)%7; /* Monday first */
+    var days = new Date(y, m+1, 0).getDate();
+    var today = new Date();
+    var html = ['一','二','三','四','五','六','日'].map(function(d){return '<div class="caldow">'+d+'</div>';}).join('');
+    for(var i=0;i<first;i++) html += '<div class="calday blank"></div>';
+    for(var d=1; d<=days; d++){
+      var isToday = (y===today.getFullYear() && m===today.getMonth() && d===today.getDate());
+      var e = calEntries[d];
+      var chip = '';
+      if(e){ chip = e.href ? '<a class="calchip" style="border-color:'+e.c+'" href="'+e.href+'">'+e.n+'</a>'
+                           : '<span class="calchip demo" style="border-color:'+e.c+'">'+e.n+'</span>'; }
+      html += '<div class="calday'+(isToday?' today':'')+'"><span class="calnum">'+d+'</span>'+chip+'</div>';
+    }
+    el.innerHTML = html;
+  }
+  document.getElementById('calPrev').addEventListener('click', function(){ calOff--; renderCal(); });
+  document.getElementById('calNext').addEventListener('click', function(){ calOff++; renderCal(); });
+  renderCal();
   function tick(){
     var d=new Date(), p=function(n){return String(n).padStart(2,'0');};
     var t=p(d.getHours())+':'+p(d.getMinutes());
