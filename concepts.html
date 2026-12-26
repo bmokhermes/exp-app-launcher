@@ -285,12 +285,112 @@ button.cap:hover{transform:scale(1.08) rotate(4deg)}
 .slotwrap .footline{font-family:var(--mono);font-size:11px;color:#e8b7a0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media (max-width:640px){.slotreel{font-size:24px}.slotwindow{margin-right:66px}.lever{right:8px}}
 
+
+/* ===== M: Fridge magnets ===== */
+.fridgewrap{background:#d9d4c5;border-radius:18px;padding:24px}
+.fridge{background:#e7ede8;border:1px solid #b3c0b5;border-radius:16px;padding:24px 26px 30px;position:relative;min-height:340px;box-shadow:inset 0 2px 0 #fff}
+.fridge .fline{height:2px;background:rgba(50,70,60,.14);margin-bottom:30px}
+.fridge .handle{position:absolute;right:16px;top:64px;width:11px;height:118px;border-radius:6px;background:#a9b8ad;box-shadow:inset 0 0 0 2px #c3cfc6}
+.fridge h2{margin:0 0 4px;font-size:24px;font-weight:700;color:#33413a}
+.fridge .fsub{margin:0 0 26px;font-size:13px;color:#75857a}
+.magsets{display:flex;flex-wrap:wrap;gap:30px 38px;max-width:480px}
+a.magset{display:flex;flex-direction:column;align-items:center;text-decoration:none;transition:transform .15s ease}
+a.magset:hover{transform:scale(1.06) rotate(0deg) !important}
+.magset .letters{display:flex;gap:6px}
+.tileL{width:46px;height:46px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:var(--magc);box-shadow:0 3px 5px rgba(30,40,35,.28)}
+.magset .mname{margin-top:8px;font-size:14px;font-weight:700;color:#33413a}
+.magset .mdemo{font-size:10px;font-weight:700;color:#8a958c;border:1.5px solid #8a958c;border-radius:4px;padding:1px 6px;margin-top:4px;transform:rotate(-3deg)}
+.brandplate{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#75857a;border:1px solid #b3c0b5;border-radius:5px;padding:3px 8px;margin-bottom:18px;background:#eef3ee}
+@media (max-width:640px){.magsets{gap:22px 20px}.tileL{width:40px;height:40px;font-size:16px}}
+
+/* ===== N: TV guide ===== */
+.tvwrap{background:#14161c;border-radius:16px;padding:22px;color:#e8e4d8}
+.tvhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.tvhead h2{margin:0;font-size:24px;font-weight:700}
+.tvhead .tvclock{font-family:var(--mono);font-size:17px;color:#ff6b5e;font-variant-numeric:tabular-nums}
+.guide{overflow-x:auto;padding-bottom:6px}
+.gtable{position:relative;min-width:640px}
+.tnow{position:absolute;top:30px;bottom:0;width:3px;background:#e0483a;z-index:3;pointer-events:none}
+.tnowtag{position:absolute;top:0;transform:translateX(-50%);background:#e0483a;color:#fff;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.trow{display:grid;grid-template-columns:118px repeat(5,1fr);border-top:1px solid #262b36}
+.trow.head{border-top:0}
+.tcell{border-left:1px solid #262b36;padding:8px 10px;font-family:var(--mono);font-size:11px;color:#7783ad;text-align:center}
+.tchan{border-left:0;display:flex;align-items:center;gap:8px;padding:8px 10px}
+.tchan .tcode{font-family:var(--mono);font-size:10px;font-weight:700;background:#2a3040;border-radius:4px;padding:2px 6px;color:#cfe3ff}
+.tchan .tname{font-size:13px;font-weight:700}
+.tprog{display:block;margin:7px 6px;background:#0e5f68;border-radius:8px;padding:9px 10px;font-size:13px;font-weight:700;color:#eaffff;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tprog:hover{background:#12808c}
+.tprog.c-amber{background:#8a5f16}.tprog.c-slate{background:#44586e}.tprog.c-clay{background:#8c4230}
+.tprog.demo{opacity:.75}
+.tempty{border-left:1px solid #262b36;background:repeating-linear-gradient(-45deg,transparent 0 10px,rgba(255,255,255,.025) 10px 12px)}
+.tvwrap .footline{font-family:var(--mono);font-size:11px;color:#7783ad;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
+
+/* ===== O: Mixtape ===== */
+.walk{background:#23262b;border-radius:20px;padding:24px;color:#ece7da;max-width:640px;margin:0 auto}
+.cassette{background:#ddd6c2;border-radius:12px;padding:16px 18px 14px;color:#2b2718;border:1px solid #b8ad8f}
+.cassette .clab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#7a725c;margin-bottom:10px}
+.cassette .reels{display:flex;justify-content:space-between;background:#2b2b26;border-radius:8px;padding:14px 34px}
+.reel{width:52px;height:52px;border-radius:50%;border:4px solid #cfc8ae;position:relative;flex:none}
+.reel::before,.reel::after{content:"";position:absolute;background:#cfc8ae;left:50%;top:50%}
+.reel::before{width:100%;height:5px;transform:translate(-50%,-50%)}
+.reel::after{width:5px;height:100%;transform:translate(-50%,-50%)}
+.cassette.playing .reel{animation:spin 1.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tapeprog{height:6px;background:#2b2b26;border-radius:3px;margin-top:12px;overflow:hidden}
+.tapeprog i{display:block;height:100%;width:0;background:#c73e26;transition:width .08s linear}
+.tapestat{font-family:var(--mono);font-size:12px;color:#a8a28c;margin:12px 2px 4px;min-height:16px}
+.tracks{margin-top:14px}
+.track{display:grid;grid-template-columns:36px 1fr auto 46px;gap:12px;align-items:center;padding:11px 8px;border-top:1px solid #343a44}
+.track .tnum{font-family:var(--mono);font-size:12px;color:#8b96ab}
+.track .tname2{font-size:16px;font-weight:600}
+.track .tcode2{font-family:var(--mono);font-size:11px;color:#7d8aa0}
+.tplay{width:38px;height:38px;border-radius:50%;border:1.5px solid #555f74;background:#2e333c;color:#ffd23e;font-size:14px;cursor:pointer}
+.walk .footline{font-family:var(--mono);font-size:11px;color:#8b96ab;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:14px}
+
+/* ===== P: Race board game ===== */
+.racewrap{background:#f3ead2;border:1px solid #ddd0ac;border-radius:16px;padding:22px}
+.racehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.racehead h2{margin:0;font-size:24px;font-weight:700}
+.racepos{font-family:var(--mono);font-size:12px;color:#8a7a52}
+.raceboard{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:640px;margin:0 auto}
+.rcell{aspect-ratio:1.25;border:2px solid #d8c99a;border-radius:10px;background:#fbf6e6;padding:7px;position:relative;overflow:hidden}
+.rcell .rcnum{font-family:var(--mono);font-size:11px;font-weight:700;color:#a89468}
+.rcell .rclab{display:block;margin-top:8px;font-size:13px;font-weight:700;color:#4a3f22;line-height:1.2}
+.rcell.linkcell{background:#0e7c86;border-color:#0b5e66}
+.rcell.linkcell .rcnum,.rcell.linkcell .rclab{color:#eaffff}
+.rcell.democell{background:#e8dcc0}
+.racepawn{position:absolute;width:26px;height:26px;border-radius:50%;background:#c73e26;border:3px solid #fff;box-shadow:0 3px 7px rgba(0,0,0,.30);transform:translate(-50%,-50%);transition:left .18s ease,top .18s ease;z-index:2}
+.racecontrols{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
+.diceface{width:58px;height:58px;border-radius:12px;background:#fffdf6;border:2px solid #8a7a52;display:grid;place-items:center;font-family:var(--mono);font-size:26px;font-weight:800;color:#4a3f22;box-shadow:3px 3px 0 #d8c99a}
+.dicebtn{min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid #4a3f22;background:#c73e26;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.racestat{font-family:var(--mono);font-size:13px;color:#6a5c3a;min-height:18px}
+.racego{display:inline-block;background:#0e7c86;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:9px 18px;font-size:14px}
+.racewrap .footline{font-family:var(--mono);font-size:11px;color:#a89468;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
+@media (max-width:640px){.rcell .rclab{font-size:11px;margin-top:4px}.racepawn{width:20px;height:20px}}
+
+/* ===== Q: Stamp album ===== */
+.album{background:#20242c;border-radius:16px;padding:26px 24px 18px}
+.album h2{color:#e8e4d8;margin:0 0 4px;font-size:25px;font-weight:700}
+.album .asub{color:#8b96ab;font-size:13px;margin:0 0 20px}
+.poststampgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:780px;margin:0 auto}
+.poststamp{background:#f2ecdc;padding:11px;border:3px dotted rgba(255,255,255,.85);text-decoration:none;color:#2b2718;display:block;transition:transform .15s ease}
+a.poststamp:hover{transform:rotate(-1.2deg) scale(1.02)}
+.poststamp .sart{height:112px;border-radius:3px;background:var(--sc,#0e7c86);position:relative;display:grid;place-items:center}
+.poststamp .sglyph{font-size:46px;font-weight:800;color:rgba(255,255,255,.92)}
+.poststamp .sden{position:absolute;top:7px;right:9px;font-family:var(--mono);font-size:12px;font-weight:700;color:#fff}
+.poststamp .scty{position:absolute;top:7px;left:9px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:rgba(255,255,255,.85)}
+.poststamp .sname2{font-size:16px;font-weight:700;margin-top:9px}
+.poststamp .shost2{font-family:var(--mono);font-size:10px;color:#8a8471;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poststamp.demo{opacity:.78}
+.album .footline{font-family:var(--mono);font-size:11px;color:#7783ad;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:16px}
+@media (max-width:640px){.poststampgrid{grid-template-columns:1fr}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
 <body>
 <div class="switchbar">
-  <div class="t">開 App — Layout 概念稿<small>同一批捷徑，十二個完全唔同嘅世界。「HKIA航班／六合彩」係示範資料，概念稿先用。</small></div>
+  <div class="t">開 App — Layout 概念稿<small>同一批捷徑，十七個完全唔同嘅世界。「HKIA航班／六合彩」係示範資料，概念稿先用。</small></div>
   <div class="seg" role="group" aria-label="概念切換">
     <button type="button" data-go="a" aria-pressed="true">A 出發板</button>
     <button type="button" data-go="b" aria-pressed="false">B 路線圖</button>
@@ -304,6 +404,11 @@ button.cap:hover{transform:scale(1.08) rotate(4deg)}
     <button type="button" data-go="j" aria-pressed="false">J 扭蛋機</button>
     <button type="button" data-go="k" aria-pressed="false">K 遊戲選角</button>
     <button type="button" data-go="l" aria-pressed="false">L 老虎機</button>
+    <button type="button" data-go="m" aria-pressed="false">M 雪櫃磁石</button>
+    <button type="button" data-go="n" aria-pressed="false">N 電視台</button>
+    <button type="button" data-go="o" aria-pressed="false">O 隨身聽</button>
+    <button type="button" data-go="p" aria-pressed="false">P 飛行棋</button>
+    <button type="button" data-go="q" aria-pressed="false">Q 郵票冊</button>
   </div>
 </div>
 <main>
@@ -539,18 +644,104 @@ button.cap:hover{transform:scale(1.08) rotate(4deg)}
       <div class="footline"><span>CONCEPT L — NOT DEPLOYED</span><span>拉杆掣喺右邊</span></div>
     </div>
   </section>
+
+  <!-- M -->
+  <section class="stage" id="stage-m" aria-label="概念 M 雪櫃磁石">
+    <p class="note">引擎：雪櫃門磁石。捷徑名拆成字母磁石黐喺雪櫃門，成組磁石撳得入，傾側角度係手黐上去嘅隨意。</p>
+    <div class="fridgewrap"><div class="fridge">
+      <span class="brandplate">SHORTCUT-O-MATIC</span>
+      <div class="fline"></div><div class="handle"></div>
+      <h2>雪櫃門</h2><p class="fsub">撳一組磁石，開嗰個 app。</p>
+      <div class="magsets">
+        <a class="magset" style="--magc:#0e7c86;transform:rotate(-2deg)" href="https://bmokpy.github.io/bus-eta/"><span class="letters"><span class="tileL" style="transform:rotate(-5deg)">B</span><span class="tileL" style="transform:rotate(3deg)">U</span><span class="tileL" style="transform:rotate(-2deg)">S</span></span><span class="mname">出行通HK</span></a>
+        <a class="magset" style="--magc:#c07f2a;transform:rotate(1.5deg)" href="https://bmokhermes.github.io/exp-todo-list/"><span class="letters"><span class="tileL" style="transform:rotate(4deg)">待</span><span class="tileL" style="transform:rotate(-4deg)">辦</span></span><span class="mname">待辦</span></a>
+        <div class="magset" style="--magc:#5a7186;transform:rotate(-1deg);opacity:.8"><span class="letters"><span class="tileL" style="transform:rotate(-3deg)">H</span><span class="tileL" style="transform:rotate(5deg)">K</span><span class="tileL" style="transform:rotate(-5deg)">G</span></span><span class="mname">HKIA航班</span><span class="mdemo">示範</span></div>
+        <div class="magset" style="--magc:#b0563a;transform:rotate(2.5deg);opacity:.8"><span class="letters"><span class="tileL" style="transform:rotate(3deg)">6</span><span class="tileL" style="transform:rotate(-6deg)">合</span></span><span class="mname">六合彩</span><span class="mdemo">示範</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- N -->
+  <section class="stage" id="stage-n" aria-label="概念 N 電視台節目表">
+    <p class="note">引擎：電視節目表。頻道就係捷徑，紅線係即時時間（真・跟鐘），撳個節目格就去嗰個 app。手機可以左右撲。</p>
+    <div class="tvwrap">
+      <div class="tvhead"><h2>捷徑電視台</h2><span class="tvclock" id="tvClock">--:--</span></div>
+      <div class="guide"><div class="gtable" id="guideTable">
+        <div class="tnow" id="nowLine"><span class="tnowtag" id="nowTag">現在</span></div>
+        <div class="trow head"><div class="tchan"><span class="tname" style="color:#7783ad">頻道</span></div><div class="tcell">09:00</div><div class="tcell">12:00</div><div class="tcell">15:00</div><div class="tcell">18:00</div><div class="tcell">21:00</div></div>
+        <div class="trow"><div class="tchan"><span class="tcode">BUS</span><span class="tname">出行通HK</span></div><a class="tprog" style="grid-column:span 5" href="https://bmokpy.github.io/bus-eta/">出行通HK · 全日到站直播</a></div>
+        <div class="trow"><div class="tchan"><span class="tcode">TODO</span><span class="tname">待辦</span></div><a class="tprog c-amber" style="grid-column:span 3" href="https://bmokhermes.github.io/exp-todo-list/">待辦 · 今日清單</a><div class="tempty" style="grid-column:span 2"></div></div>
+        <div class="trow"><div class="tchan"><span class="tcode">HKG</span><span class="tname">HKIA航班</span></div><div class="tempty" style="grid-column:span 1"></div><span class="tprog c-slate demo" style="grid-column:span 3">HKIA航班 · 示範節目</span><div class="tempty" style="grid-column:span 1"></div></div>
+        <div class="trow"><div class="tchan"><span class="tcode">MK6</span><span class="tname">六合彩</span></div><div class="tempty" style="grid-column:span 2"></div><span class="tprog c-clay demo" style="grid-column:span 2">六合彩 · 示範節目</span><div class="tempty" style="grid-column:span 1"></div></div>
+      </div></div>
+      <div class="footline"><span>紅線 = 現在時間</span><span>CONCEPT N — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- O -->
+  <section class="stage" id="stage-o" aria-label="概念 O 隨身聽">
+    <p class="note">引擎：卡式隨身聽歌單。撳▶播一首（磁帶會轉、進度行），播完先真係去嗰個 app；示範歌播完唔跳走。</p>
+    <div class="walk">
+      <div class="cassette" id="cassette">
+        <div class="clab"><span>捷徑合輯 · SIDE A</span><span>CHROME 90</span></div>
+        <div class="reels"><span class="reel"></span><span class="reel"></span></div>
+        <div class="tapeprog"><i id="tapeProg"></i></div>
+      </div>
+      <p class="tapestat" id="tapeStatus" role="status">READY — 撳 ▶ 播歌</p>
+      <div class="tracks">
+        <div class="track"><span class="tnum">01</span><span class="tname2">出行通HK</span><span class="tcode2">BUS·ETA</span><button type="button" class="tplay" data-href="https://bmokpy.github.io/bus-eta/" data-name="出行通HK" aria-label="播出行通HK，播完前往">▶</button></div>
+        <div class="track"><span class="tnum">02</span><span class="tname2">待辦</span><span class="tcode2">TO·DO</span><button type="button" class="tplay" data-href="https://bmokhermes.github.io/exp-todo-list/" data-name="待辦" aria-label="播待辦，播完前往">▶</button></div>
+        <div class="track"><span class="tnum">03</span><span class="tname2">HKIA航班</span><span class="tcode2">HKG · 示範</span><button type="button" class="tplay" data-name="HKIA航班" aria-label="播HKIA航班示範">▶</button></div>
+        <div class="track"><span class="tnum">04</span><span class="tname2">六合彩紀錄</span><span class="tcode2">MK6 · 示範</span><button type="button" class="tplay" data-name="六合彩紀錄" aria-label="播六合彩示範">▶</button></div>
+      </div>
+      <div class="footline"><span>播完先跳轉 · 示範歌唔跳</span><span>CONCEPT O — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- P -->
+  <section class="stage" id="stage-p" aria-label="概念 P 飛行棋">
+    <p class="note">引擎：飛行棋。撳「擲骰子」，棋子逐格跳；落到彩色站先有「出發」掣撳得入，普通格要再擲。</p>
+    <div class="racewrap">
+      <div class="racehead"><h2>捷徑飛行棋</h2><span class="racepos" id="racePos">而家喺第 1 格</span></div>
+      <div class="raceboard" id="raceBoard"><span class="racepawn" id="racePawn"></span></div>
+      <div class="racecontrols">
+        <span class="diceface" id="diceFace">?</span>
+        <button type="button" class="dicebtn" id="diceBtn">擲骰子</button>
+        <span class="racestat" id="raceStatus" role="status">撳擲骰子開始行棋</span>
+        <a class="racego" id="raceGo" href="#" hidden>出發 →</a>
+      </div>
+      <div class="footline"><span>藍格 = 真捷徑站 · 黃格 = 示範站</span><span>CONCEPT P — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- Q -->
+  <section class="stage" id="stage-q" aria-label="概念 Q 郵票冊">
+    <p class="note">引擎：集郵冊。捷徑係一版郵票，齒孔邊、面值角落、國家名全齊；撳張郵票 = 寄去嗰度。</p>
+    <div class="album">
+      <h2>捷徑郵票冊</h2>
+      <p class="asub">SHORTCUT POST — 每張一個目的地。</p>
+      <div class="stampgrid">
+        <a class="poststamp" href="https://bmokpy.github.io/bus-eta/"><span class="sart" style="--sc:#0e7c86"><span class="scty">捷徑郵政</span><span class="sden">BUS</span><span class="sglyph">行</span></span><span class="sname2">出行通HK</span><br><span class="shost2">bmokpy.github.io/bus-eta</span></a>
+        <a class="poststamp" href="https://bmokhermes.github.io/exp-todo-list/"><span class="sart" style="--sc:#c07f2a"><span class="scty">捷徑郵政</span><span class="sden">TODO</span><span class="sglyph">辦</span></span><span class="sname2">待辦</span><br><span class="shost2">bmokhermes.github.io/exp-todo-list</span></a>
+        <div class="poststamp demo"><span class="sart" style="--sc:#5a7186"><span class="scty">捷徑郵政</span><span class="sden">示範</span><span class="sglyph">飛</span></span><span class="sname2">HKIA航班</span><br><span class="shost2">未有公開網址</span></div>
+        <div class="poststamp demo"><span class="sart" style="--sc:#b0563a"><span class="scty">捷徑郵政</span><span class="sden">示範</span><span class="sglyph">彩</span></span><span class="sname2">六合彩紀錄</span><br><span class="shost2">未有公開網址</span></div>
+      </div>
+      <div class="footline"><span>齒孔邊 · 面值 = 代碼</span><span>CONCEPT Q — NOT DEPLOYED</span></div>
+    </div>
+  </section>
 </main>
 <script>
 (function(){
   var btns=[].slice.call(document.querySelectorAll('[data-go]'));
   function go(id){
     btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.go===id));});
-    ['a','b','c','d','e','f','g','h','i','j','k','l'].forEach(function(k){document.getElementById('stage-'+k).classList.toggle('active', k===id);});
+    ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q'].forEach(function(k){document.getElementById('stage-'+k).classList.toggle('active', k===id);});
+    if(id==='n') setTimeout(tvNow, 0);
     if(location.hash !== '#'+id) history.replaceState(null,'','#'+id);
   }
   btns.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go);});});
   var h=(location.hash||'#a').slice(1);
-  if(['a','b','c','d','e','f','g','h','i','j','k','l'].indexOf(h)>=0 && h!=='a') go(h);
+  if(['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q'].indexOf(h)>=0 && h!=='a') go(h);
   [].forEach.call(document.querySelectorAll('.dkey'), function(k){
     k.addEventListener('click', function(){
       var scr=document.getElementById('dialScreen');
@@ -659,6 +850,106 @@ button.cap:hover{transform:scale(1.08) rotate(4deg)}
         : '<span class="slotmiss">落到示範站「'+fin.n+'」— 再拉一次</span>';
       slotBusy = false;
     }, 1300);
+  });
+  /* --- N TV guide now-line --- */
+  function tvNow(){
+    var c = document.getElementById('tvClock'); if(!c) return;
+    var d = new Date(), pad = function(n){return String(n).padStart(2,'0');};
+    c.textContent = pad(d.getHours())+':'+pad(d.getMinutes());
+    var mins = d.getHours()*60 + d.getMinutes() - 9*60;
+    var frac = Math.max(0, Math.min(1, mins/(12*60)));
+    var t = document.getElementById('guideTable'), line = document.getElementById('nowLine');
+    if(t && line) line.style.left = (118 + frac*(t.clientWidth-118)) + 'px';
+    var tag = document.getElementById('nowTag');
+    if(tag) tag.textContent = '現在 ' + pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  tvNow(); window.addEventListener('resize', tvNow); setInterval(tvNow, 30000);
+  /* --- O mixtape --- */
+  var tapeBusy = false;
+  [].forEach.call(document.querySelectorAll('.tplay'), function(b){
+    b.addEventListener('click', function(){
+      if(tapeBusy) return;
+      tapeBusy = true;
+      var cas = document.getElementById('cassette');
+      var bar = document.getElementById('tapeProg');
+      var st = document.getElementById('tapeStatus');
+      cas.classList.add('playing');
+      st.textContent = '播放中：' + b.dataset.name + ' …';
+      var pct = 0;
+      var iv = setInterval(function(){
+        pct += 9; bar.style.width = pct + '%';
+        if(pct >= 100){
+          clearInterval(iv);
+          if(b.dataset.href){ location.href = b.dataset.href; }
+          else { st.textContent = b.dataset.name + ' — 示範站，播完收工'; cas.classList.remove('playing'); bar.style.width='0%'; tapeBusy=false; }
+        }
+      }, 80);
+    });
+  });
+  /* --- P race board --- */
+  var raceCells = {1:'出發',3:'出行通HK',8:'待辦',13:'HKIA航班',18:'六合彩',20:'終點'};
+  var raceLinks = {3:'https://bmokpy.github.io/bus-eta/',8:'https://bmokhermes.github.io/exp-todo-list/'};
+  var racePos = 1, raceBusy = false;
+  (function(){
+    var board = document.getElementById('raceBoard'); if(!board) return;
+    var html = '';
+    for(var n=20; n>=1; n--){
+      var cls = 'rcell' + (raceLinks[n] ? ' linkcell' : '') + (raceCells[n] && !raceLinks[n] && n!==1 && n!==20 ? ' democell' : '');
+      var label = raceCells[n] ? '<span class="rclab">'+raceCells[n]+'</span>' : '';
+      html += '<div class="'+cls+'"><span class="rcnum">'+n+'</span>'+label+'</div>';
+    }
+    board.innerHTML = html + '<span class="racepawn" id="racePawn"></span>';
+  })();
+  function racePlace(){
+    var n = Math.max(1, Math.min(20, racePos));
+    var rowFromBottom = Math.floor((n-1)/5), idx = (n-1)%5;
+    var col = rowFromBottom%2===0 ? idx : 4-idx;
+    var rowTop = 3 - rowFromBottom;
+    var pawn = document.getElementById('racePawn');
+    pawn.style.left = ((col+0.5)/5*100) + '%';
+    pawn.style.top = ((rowTop+0.5)/4*100) + '%';
+    document.getElementById('racePos').textContent = '而家喺第 ' + n + ' 格';
+  }
+  racePlace();
+  document.getElementById('diceBtn').addEventListener('click', function(){
+    if(raceBusy) return;
+    raceBusy = true;
+    var dice = document.getElementById('diceFace');
+    var st = document.getElementById('raceStatus');
+    var go = document.getElementById('raceGo');
+    go.hidden = true;
+    var steps = 1 + Math.floor(Math.random()*6);
+    var shown = 0;
+    var iv = setInterval(function(){
+      dice.textContent = String(1 + Math.floor(Math.random()*6));
+      if(++shown >= 6){
+        clearInterval(iv);
+        dice.textContent = String(steps);
+        st.textContent = '擲到 ' + steps + ' …行緊…';
+        var moved = 0;
+        var hop = setInterval(function(){
+          racePos++; moved++;
+          if(racePos > 20) racePos = 20 - (racePos - 20);
+          racePlace();
+          if(moved >= steps){
+            clearInterval(hop);
+            if(raceLinks[racePos]){
+              st.textContent = '落到「'+raceCells[racePos]+'」站！';
+              go.textContent = '出發：'+raceCells[racePos]+' →';
+              go.href = raceLinks[racePos]; go.hidden = false;
+            } else if(raceCells[racePos] && racePos!==1 && racePos!==20){
+              st.textContent = '落到示範站「'+raceCells[racePos]+'」— 再擲過';
+            } else if(racePos === 20){
+              st.textContent = '到終點！下一擲由頭嚟過';
+              racePos = 1; racePlace();
+            } else {
+              st.textContent = '落到普通格 — 再擲過';
+            }
+            raceBusy = false;
+          }
+        }, 200);
+      }
+    }, 80);
   });
   function tick(){
     var d=new Date(), p=function(n){return String(n).padStart(2,'0');};
