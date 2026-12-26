@@ -220,12 +220,77 @@ a.calchip:hover{background:#f1ebda}
 .calwrap .footline{font-family:var(--mono);font-size:11px;color:#8a8471;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
 @media (max-width:640px){.calday{min-height:66px;padding:5px}.calchip{font-size:10px;padding:3px 5px}.calwrap{padding:16px 12px 10px}}
 
+
+/* ===== J: Gashapon ===== */
+.gachawrap{background:#262235;border-radius:18px;padding:24px 22px 20px;color:#f0e6d2;max-width:640px;margin:0 auto}
+.gachasign{background:#f2c94c;color:#2b2110;border-radius:12px;text-align:center;padding:12px 10px 10px;border:3px solid #17131f}
+.gachasign .gt{font-size:26px;font-weight:800;letter-spacing:.14em}
+.gachasign .gb{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.gachasign .gb span{width:10px;height:10px;border-radius:50%;background:#8c2434}
+.gachasign .gb span:nth-child(even){background:#0e7c86}
+.gachawrap.spinning .gb span:nth-child(odd){background:#fff}
+.dome{margin:18px auto 0;max-width:560px;aspect-ratio:16/10;background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.03));border:3px solid #4a4266;border-radius:170px 170px 18px 18px;position:relative;overflow:hidden;padding:40px 20px 14px;display:flex;flex-wrap:wrap;gap:14px;align-content:flex-start;justify-content:center}
+.dome::after{content:"";position:absolute;top:6%;left:10%;width:32%;height:52%;background:linear-gradient(rgba(255,255,255,.10),transparent);transform:rotate(16deg);border-radius:50%;pointer-events:none}
+.cap{width:76px;height:76px;border-radius:50%;position:relative;cursor:pointer;flex:none;border:0;padding:0;background:none;transition:transform .15s ease}
+button.cap:hover{transform:scale(1.08) rotate(4deg)}
+.cap .ctop{position:absolute;top:0;left:0;right:0;height:50%;border-radius:76px 76px 3px 3px;background:var(--capc,#c07f2a)}
+.cap .cbot{position:absolute;bottom:0;left:0;right:0;height:50%;border-radius:3px 3px 76px 76px;background:#f4efe2}
+.cap .cseam{position:absolute;left:7px;right:7px;top:50%;transform:translateY(-50%);background:#fff;border:1px solid #d8d2c0;border-radius:6px;font-size:10px;font-weight:700;text-align:center;padding:2px;color:#2b2718;white-space:nowrap;overflow:hidden;font-family:var(--sans)}
+.cap.picked{animation:capdrop .55s ease forwards}
+@keyframes capdrop{30%{transform:translateY(-12px) rotate(-10deg)}100%{transform:translateY(54px) rotate(170deg);opacity:0}}
+.gachamouth{max-width:560px;margin:0 auto;background:#17131f;border:3px solid #4a4266;border-top:0;border-radius:0 0 18px 18px;height:66px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:#8f87ad}
+.gachareceipt{max-width:420px;margin:16px auto 0;background:#fdfbf4;color:#2b2718;border-radius:6px;padding:12px 16px;text-align:center;font-size:14px;border-bottom:3px dashed #b9b29a}
+@media (max-width:640px){.cap{width:64px;height:64px}}
+
+/* ===== K: Character select ===== */
+.arcade{background:#101426;border:4px solid #05060d;border-radius:14px;padding:24px 26px;color:#f2ecdd;position:relative;box-shadow:inset 0 0 60px rgba(0,0,0,.45)}
+.arcade::after{content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;background:repeating-linear-gradient(rgba(0,0,0,.10) 0 2px,transparent 2px 4px)}
+.arcade h2{margin:0;text-align:center;font-size:25px;font-weight:800;letter-spacing:.08em}
+.arcade .esub{text-align:center;font-family:var(--mono);font-size:11px;color:#7fd4e0;letter-spacing:.14em;margin:8px 0 0}
+.selgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin:20px auto 4px;padding-left:26px}
+.selcard{position:relative;background:#1b2140;border:4px solid #39406e;border-radius:10px;padding:15px 16px;color:#f2ecdd;text-decoration:none;box-shadow:6px 6px 0 #05060d;cursor:pointer}
+.selcard.sel{border-color:#ffd23e;background:#252c52}
+.selcard .cursor{position:absolute;left:-29px;top:12px;color:#ffd23e;font-size:19px;font-weight:800;display:none}
+.selcard.sel .cursor{display:block;animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.selname{font-size:21px;font-weight:800;line-height:1.2}
+.selcode{font-family:var(--mono);font-size:11px;color:#7fd4e0;letter-spacing:.1em}
+.selstats{margin-top:10px;font-family:var(--mono);font-size:11px;color:#aab3d9;display:grid;gap:5px}
+.selstats .bar{display:inline-block;width:76px;height:8px;background:#39406e;margin-left:8px;vertical-align:middle}
+.selstats .bar i{display:block;height:100%;background:#ffd23e}
+.selcard.demo{opacity:.62}
+.arcade-foot{text-align:center;font-family:var(--mono);font-size:11px;color:#7783ad;margin-top:18px;letter-spacing:.08em}
+@media (max-width:640px){.selcard .cursor{left:7px;top:-17px}.selgrid{padding-left:0}}
+
+/* ===== L: Slot machine ===== */
+.slotwrap{max-width:540px;margin:0 auto;background:#8c2434;border:3px solid #5d1420;border-radius:22px;padding:22px;color:#f6e8d8;position:relative;box-shadow:0 18px 36px rgba(30,8,12,.35)}
+.slotsign{background:#f6ead2;color:#5d1420;border-radius:12px;text-align:center;padding:12px 10px 10px}
+.slotsign .st{font-size:25px;font-weight:800;letter-spacing:.1em}
+.slotsign .bulbs{display:flex;justify-content:center;gap:10px;margin-top:9px}
+.slotsign .bulbs span{width:11px;height:11px;border-radius:50%;background:#c9a227}
+.slotwrap.spinning .bulbs span:nth-child(odd){background:#fff3c4}
+.slotwrap.spinning .bulbs span:nth-child(even){background:#ffd23e}
+.slotwindow{background:#17130e;border:4px inset #4a3620;border-radius:12px;height:106px;margin:18px 78px 0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.slotreel{font-size:30px;font-weight:800;color:#ffd23e;letter-spacing:.03em;text-align:center;padding:0 8px}
+.slotcode{font-family:var(--mono);font-size:11px;color:#8f87ad;letter-spacing:.16em}
+.lever{position:absolute;right:14px;top:118px;width:52px;height:170px;background:none;border:0;cursor:pointer;padding:0}
+.lever .rod{position:absolute;left:50%;top:34px;width:10px;height:96px;margin-left:-5px;background:#cfd3da;border-radius:6px}
+.lever .knob{position:absolute;left:50%;top:0;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#d23c2a;border:3px solid #8c1d12;transition:transform .18s ease;box-shadow:0 4px 8px rgba(0,0,0,.35)}
+.lever.pulled .knob{transform:translateY(52px)}
+.lever .lbase{position:absolute;left:50%;bottom:6px;width:26px;height:22px;margin-left:-13px;background:#3d2c1c;border-radius:6px 6px 10px 10px}
+.slotplate{margin:14px 78px 0 4px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#e8b7a0}
+.slotresult{min-height:54px;display:grid;place-items:center;margin-top:10px;text-align:center}
+.slotgo{background:#0e7c86;color:#fff;text-decoration:none;font-weight:700;font-size:16px;border-radius:999px;padding:11px 22px}
+.slotmiss{font-family:var(--mono);font-size:13px;color:#f0c9a0}
+.slotwrap .footline{font-family:var(--mono);font-size:11px;color:#e8b7a0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:640px){.slotreel{font-size:24px}.slotwindow{margin-right:66px}.lever{right:8px}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
 <body>
 <div class="switchbar">
-  <div class="t">開 App — Layout 概念稿<small>同一批捷徑，九個完全唔同嘅世界。「HKIA航班／六合彩」係示範資料，概念稿先用。</small></div>
+  <div class="t">開 App — Layout 概念稿<small>同一批捷徑，十二個完全唔同嘅世界。「HKIA航班／六合彩」係示範資料，概念稿先用。</small></div>
   <div class="seg" role="group" aria-label="概念切換">
     <button type="button" data-go="a" aria-pressed="true">A 出發板</button>
     <button type="button" data-go="b" aria-pressed="false">B 路線圖</button>
@@ -236,6 +301,9 @@ a.calchip:hover{background:#f1ebda}
     <button type="button" data-go="g" aria-pressed="false">G 登機證</button>
     <button type="button" data-go="h" aria-pressed="false">H 唱片行</button>
     <button type="button" data-go="i" aria-pressed="false">I 月曆</button>
+    <button type="button" data-go="j" aria-pressed="false">J 扭蛋機</button>
+    <button type="button" data-go="k" aria-pressed="false">K 遊戲選角</button>
+    <button type="button" data-go="l" aria-pressed="false">L 老虎機</button>
   </div>
 </div>
 <main>
@@ -420,18 +488,69 @@ a.calchip:hover{background:#f1ebda}
       <div class="footline"><span>● 今日會自動標示 · chip 撳得入</span><span>CONCEPT I — NOT DEPLOYED</span></div>
     </div>
   </section>
+
+  <!-- J -->
+  <section class="stage" id="stage-j" aria-label="概念 J 扭蛋機">
+    <p class="note">引擎：扭蛋機。撳一粒扭蛋，佢會跌落去出票；張票有真連結，撳「出發」先去。</p>
+    <div class="gachawrap">
+      <div class="gachasign"><div class="gt">捷徑扭蛋</div><div class="gb" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="dome" id="gachaDome">
+        <button type="button" class="cap" style="--capc:#0e7c86" data-href="https://bmokpy.github.io/bus-eta/" data-name="出行通HK"><span class="ctop"></span><span class="cbot"></span><span class="cseam">出行通HK</span></button>
+        <button type="button" class="cap" style="--capc:#c07f2a" data-href="https://bmokhermes.github.io/exp-todo-list/" data-name="待辦"><span class="ctop"></span><span class="cbot"></span><span class="cseam">待辦</span></button>
+        <button type="button" class="cap" style="--capc:#5a7186" data-name="HKIA航班"><span class="ctop"></span><span class="cbot"></span><span class="cseam">HKIA航班</span></button>
+        <button type="button" class="cap" style="--capc:#b0563a" data-name="六合彩紀錄"><span class="ctop"></span><span class="cbot"></span><span class="cseam">六合彩</span></button>
+        <button type="button" class="cap" style="--capc:#6d7c4a" data-name="示範扭蛋"><span class="ctop"></span><span class="cbot"></span><span class="cseam">?</span></button>
+        <button type="button" class="cap" style="--capc:#7a5aa0" data-name="示範扭蛋"><span class="ctop"></span><span class="cbot"></span><span class="cseam">?</span></button>
+      </div>
+      <div class="gachamouth">CAPSULE OUTLET</div>
+      <div class="gachareceipt" id="gachaReceipt" role="status" hidden></div>
+    </div>
+  </section>
+
+  <!-- K -->
+  <section class="stage" id="stage-k" aria-label="概念 K 遊戲選角">
+    <p class="note">引擎：街機選角畫面。方向鍵移游標、Enter 出發；撳卡係選中，撳多次（已選中再撳）先真係開。</p>
+    <div class="arcade">
+      <h2>選擇捷徑</h2>
+      <p class="esub">SELECT YOUR SHORTCUT</p>
+      <div class="selgrid" id="selGrid">
+        <a class="selcard" href="https://bmokpy.github.io/bus-eta/" data-href="https://bmokpy.github.io/bus-eta/"><span class="cursor">▶</span><span class="selname">出行通HK</span><br><span class="selcode">BUS·ETA</span>
+          <span class="selstats"><span>常用度<span class="bar"><i style="width:96%"></i></span></span><span>速度<span class="bar"><i style="width:80%"></i></span></span></span></a>
+        <a class="selcard" href="https://bmokhermes.github.io/exp-todo-list/" data-href="https://bmokhermes.github.io/exp-todo-list/"><span class="cursor">▶</span><span class="selname">待辦</span><br><span class="selcode">TO·DO</span>
+          <span class="selstats"><span>常用度<span class="bar"><i style="width:80%"></i></span></span><span>速度<span class="bar"><i style="width:55%"></i></span></span></span></a>
+        <div class="selcard demo" data-href=""><span class="cursor">▶</span><span class="selname">HKIA航班</span><br><span class="selcode">HKG · 示範</span>
+          <span class="selstats"><span>常用度<span class="bar"><i style="width:55%"></i></span></span><span>速度<span class="bar"><i style="width:40%"></i></span></span></span></div>
+        <div class="selcard demo" data-href=""><span class="cursor">▶</span><span class="selname">六合彩紀錄</span><br><span class="selcode">MK6 · 示範</span>
+          <span class="selstats"><span>常用度<span class="bar"><i style="width:40%"></i></span></span><span>速度<span class="bar"><i style="width:25%"></i></span></span></span></div>
+      </div>
+      <p class="arcade-foot">←↑↓→ 移動 · ENTER 出發 · 1P · 數值為概念演示</p>
+    </div>
+  </section>
+
+  <!-- L -->
+  <section class="stage" id="stage-l" aria-label="概念 L 老虎機">
+    <p class="note">引擎：老虎機。拉杆隨機派一個 app，出現「出發」掣先真係去；落到示範站就再拉過。</p>
+    <div class="slotwrap" id="slotWrap">
+      <div class="slotsign"><div class="st">捷徑老虎機</div><div class="bulbs" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="slotwindow"><div class="slotreel" id="slotReel">拉一拉!</div><div class="slotcode" id="slotCode">INSERT COIN · GOOD LUCK</div></div>
+      <button type="button" class="lever" id="slotLever" aria-label="拉杆，隨機選一個捷徑"><span class="rod"></span><span class="knob"></span><span class="lbase"></span></button>
+      <p class="slotplate">COIN SLOT · 1 PLAY = 1 APP</p>
+      <div class="slotresult" id="slotResult" role="status"></div>
+      <div class="footline"><span>CONCEPT L — NOT DEPLOYED</span><span>拉杆掣喺右邊</span></div>
+    </div>
+  </section>
 </main>
 <script>
 (function(){
   var btns=[].slice.call(document.querySelectorAll('[data-go]'));
   function go(id){
     btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.go===id));});
-    ['a','b','c','d','e','f','g','h','i'].forEach(function(k){document.getElementById('stage-'+k).classList.toggle('active', k===id);});
+    ['a','b','c','d','e','f','g','h','i','j','k','l'].forEach(function(k){document.getElementById('stage-'+k).classList.toggle('active', k===id);});
     if(location.hash !== '#'+id) history.replaceState(null,'','#'+id);
   }
   btns.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go);});});
   var h=(location.hash||'#a').slice(1);
-  if(['a','b','c','d','e','f','g','h','i'].indexOf(h)>=0 && h!=='a') go(h);
+  if(['a','b','c','d','e','f','g','h','i','j','k','l'].indexOf(h)>=0 && h!=='a') go(h);
   [].forEach.call(document.querySelectorAll('.dkey'), function(k){
     k.addEventListener('click', function(){
       var scr=document.getElementById('dialScreen');
@@ -472,6 +591,75 @@ a.calchip:hover{background:#f1ebda}
   document.getElementById('calPrev').addEventListener('click', function(){ calOff--; renderCal(); });
   document.getElementById('calNext').addEventListener('click', function(){ calOff++; renderCal(); });
   renderCal();
+  /* --- J gacha --- */
+  [].forEach.call(document.querySelectorAll('.cap'), function(c){
+    c.addEventListener('click', function(){
+      if(c.classList.contains('picked')) return;
+      c.classList.add('picked');
+      var r = document.getElementById('gachaReceipt');
+      if(c.dataset.href){
+        r.innerHTML = '扭到：<b>'+c.dataset.name+'</b> — <a href="'+c.dataset.href+'">出發 →</a>';
+      } else {
+        r.innerHTML = '扭到：<b>'+c.dataset.name+'</b> — 示範扭蛋，未有公開網址';
+      }
+      r.hidden = false;
+    });
+  });
+  /* --- K character select --- */
+  var selCards = [].slice.call(document.querySelectorAll('.selcard'));
+  var selIdx = 0;
+  function sel(i){
+    selIdx = (i + selCards.length) % selCards.length;
+    selCards.forEach(function(c, j){ c.classList.toggle('sel', j===selIdx); });
+  }
+  selCards.forEach(function(c, j){
+    c.addEventListener('click', function(e){
+      if(j !== selIdx){ e.preventDefault(); sel(j); }
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(!document.getElementById('stage-k').classList.contains('active')) return;
+    if(e.isComposing || e.keyCode===229) return;
+    if(e.key==='ArrowRight'){ e.preventDefault(); sel(selIdx+1); }
+    else if(e.key==='ArrowLeft'){ e.preventDefault(); sel(selIdx-1); }
+    else if(e.key==='ArrowDown'){ e.preventDefault(); sel(selIdx+2); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); sel(selIdx-2); }
+    else if(e.key==='Enter'){ var h=selCards[selIdx].dataset.href; if(h) location.href=h; }
+  });
+  if(selCards.length) sel(0);
+  /* --- L slot machine --- */
+  var slotApps = [
+    {n:'出行通HK', c:'BUS·ETA', href:'https://bmokpy.github.io/bus-eta/'},
+    {n:'待辦', c:'TO·DO', href:'https://bmokhermes.github.io/exp-todo-list/'},
+    {n:'HKIA航班', c:'HKG · 示範', href:''},
+    {n:'六合彩紀錄', c:'MK6 · 示範', href:''}
+  ];
+  var slotBusy = false;
+  document.getElementById('slotLever').addEventListener('click', function(){
+    if(slotBusy) return;
+    slotBusy = true;
+    var wrap = document.getElementById('slotWrap');
+    var lever = document.getElementById('slotLever');
+    var reel = document.getElementById('slotReel');
+    var code = document.getElementById('slotCode');
+    var res = document.getElementById('slotResult');
+    wrap.classList.add('spinning'); lever.classList.add('pulled');
+    res.innerHTML = '';
+    var iv = setInterval(function(){
+      var a = slotApps[Math.floor(Math.random()*slotApps.length)];
+      reel.textContent = a.n; code.textContent = a.c;
+    }, 65);
+    setTimeout(function(){
+      clearInterval(iv);
+      wrap.classList.remove('spinning'); lever.classList.remove('pulled');
+      var fin = slotApps[Math.floor(Math.random()*slotApps.length)];
+      reel.textContent = fin.n; code.textContent = fin.c;
+      res.innerHTML = fin.href
+        ? '<a class="slotgo" href="'+fin.href+'">出發：'+fin.n+' →</a>'
+        : '<span class="slotmiss">落到示範站「'+fin.n+'」— 再拉一次</span>';
+      slotBusy = false;
+    }, 1300);
+  });
   function tick(){
     var d=new Date(), p=function(n){return String(n).padStart(2,'0');};
     var t=p(d.getHours())+':'+p(d.getMinutes());
