@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>開 App — Layout 概念稿（A 出發板 / B 路線圖 / C 大字報）</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --sans:"Noto Sans HK","Noto Sans CJK TC",-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:#dcd6c8}
+body{margin:0;font-family:var(--sans);background:#dcd6c8;color:#17150f}
+.switchbar{position:sticky;top:0;z-index:10;background:#17150f;color:#f2ecdd;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.switchbar .t{font-size:14px;font-weight:600}
+.switchbar .t small{display:block;font-weight:400;color:#b9b09a;font-size:12px;margin-top:2px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #55503f;background:transparent;color:#f2ecdd;font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#f2ecdd;color:#17150f;border-color:#f2ecdd}
+main{padding:20px 16px 48px}
+.stage{display:none;max-width:1040px;margin:0 auto}
+.stage.active{display:block}
+.note{font-size:13px;color:#5c5647;margin:0 0 12px}
+
+/* ============ A: Departure board ============ */
+.board{background:#0a0d12;border:1px solid #232b38;border-radius:18px;padding:26px 28px 20px;color:#e9e3d3;box-shadow:0 18px 40px rgba(10,13,18,.28)}
+.board-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid #2a3446;padding-bottom:16px;margin-bottom:6px}
+.board-head h2{margin:0;font-size:30px;font-weight:700;letter-spacing:.02em}
+.board-head h2 small{display:block;font-family:var(--mono);font-size:11px;font-weight:400;color:#7d8aa0;letter-spacing:.18em;margin-top:6px}
+.board-clock{font-family:var(--mono);font-size:20px;color:#e8a33d;text-align:right;font-variant-numeric:tabular-nums}
+.board-clock small{display:block;font-size:10px;color:#7d8aa0;letter-spacing:.18em;margin-top:4px}
+.bcols,.brow{display:grid;grid-template-columns:1.5fr .9fr 1.2fr .8fr 32px;gap:14px;align-items:center}
+.bcols{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#67738c;padding:12px 10px 8px}
+.brow{padding:15px 10px;border-top:1px solid #1b2230;color:#e9e3d3;text-decoration:none}
+a.brow{transition:background-color .15s ease}
+a.brow:hover{background:#141b27}
+.bdest{font-size:20px;font-weight:600}
+.bcode{font-family:var(--mono);font-size:14px;color:#3fb8c9;letter-spacing:.08em}
+.bhost{font-family:var(--mono);font-size:12px;color:#7d8aa0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:2px dotted #2a3446;padding-bottom:6px}
+.bstat{font-family:var(--mono);font-size:12px;color:#8b96ab}
+.bstat.on{color:#e8a33d}
+.barr{color:#e8a33d;font-size:18px;text-align:right}
+.board-foot{font-family:var(--mono);font-size:11px;color:#5b6a84;border-top:2px solid #2a3446;padding-top:12px;margin-top:8px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:640px){.bcols,.brow{grid-template-columns:1.3fr .8fr 28px}.bhost,.bstat,.bcols .h-host,.bcols .h-stat{display:none}.board{padding:20px 16px 14px}.board-head h2{font-size:24px}}
+
+/* ============ B: Transit map ============ */
+.mapbox{background:#fdfbf6;border:1px solid #d8d0bd;border-radius:18px;padding:28px 28px 18px}
+.mapbox h2{margin:0 0 4px;font-size:26px;font-weight:700}
+.mapbox .sub{margin:0 0 8px;font-size:14px;color:#6a6455}
+.mapstage{position:relative;width:100%;aspect-ratio:1000/400}
+.mapstage svg{position:absolute;inset:0;width:100%;height:100%}
+.station{position:absolute;transform:translate(-50%,-50%);text-decoration:none;color:#1d1a13;display:flex;flex-direction:column;align-items:center;gap:0;width:170px}
+.station .dot{width:26px;height:26px;border-radius:50%;background:#fff;border:7px solid #0e7c86;flex:none;transition:transform .15s ease}
+.station:hover .dot{transform:scale(1.25)}
+.station.pinned .dot{width:34px;height:34px;border-width:8px;box-shadow:0 0 0 5px #fdfbf6,0 0 0 8px #0e7c86}
+.station .sname{font-size:17px;font-weight:700;background:#fdfbf6;padding:2px 8px;border-radius:8px;text-align:center}
+.station .shost{font-family:var(--mono);font-size:11px;color:#7a7462;background:#fdfbf6;padding:1px 8px 3px;border-radius:8px;text-align:center}
+.station.up{flex-direction:column-reverse}
+.station .tick{width:2px;height:18px;background:#0e7c86}
+.station .tag{font-size:11px;font-weight:600;color:#fff;background:#0e7c86;border-radius:999px;padding:2px 9px}
+.station.demo .dot{border-color:#9aa3ad}
+.station.demo .tick{background:#9aa3ad}
+.map-foot{font-family:var(--mono);font-size:11px;color:#8a8471;border-top:1px solid #e3ddca;padding-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:640px){
+  .mapstage{aspect-ratio:340/520}
+  .mapsvg-h{display:none}.mapstage svg.mapsvg-v{display:block}
+  .station{left:18% !important;width:auto;flex-direction:row !important;align-items:center;gap:10px}
+  .station.up{flex-direction:row-reverse !important}
+  .station.s1{top:13% !important;transform:translate(-17px,-50%)}
+  .station.s2{top:38% !important;transform:translate(-17px,-50%)}
+  .station.s3{top:63% !important;transform:translate(-13px,-50%)}
+  .station.s4{top:87% !important;transform:translate(-13px,-50%)}
+  .station .tick{width:18px;height:2px}
+  .station .txt{text-align:left}
+  .station .sname,.station .shost{text-align:left;padding-left:0;background:transparent}
+}
+svg.mapsvg-v{display:none}
+
+/* ============ C: Broadsheet poster ============ */
+.poster{background:#f4efe4;border:2px solid #141210;padding:30px 30px 22px;color:#141210}
+.poster-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:3px solid #141210;padding-bottom:14px}
+.poster-top .meta{font-family:var(--mono);font-size:12px;text-align:right;line-height:1.7}
+.poster h2{margin:0;font-size:clamp(58px,11vw,118px);font-weight:800;line-height:.95;letter-spacing:-.01em}
+.poster h2 .thin{font-weight:400}
+.stamp{display:inline-block;font-size:15px;font-weight:700;color:#f4efe4;background:#c73e26;border-radius:4px;padding:5px 10px;transform:rotate(-4deg);margin-left:14px;vertical-align:middle}
+.prow{display:grid;grid-template-columns:76px 1fr auto 44px;gap:16px;align-items:center;padding:20px 6px;border-bottom:2px solid #141210;color:#141210;text-decoration:none;transition:background-color .15s ease,color .15s ease}
+a.prow:hover{background:#141210;color:#f4efe4}
+a.prow:hover .pnum{color:#ff7a5c}
+a.prow:hover .pnote{color:#cfc7b2}
+.pnum{font-family:var(--mono);font-size:22px;font-weight:700;color:#c73e26}
+.pname{font-size:clamp(27px,5.2vw,50px);font-weight:700;line-height:1.08}
+.pnote{font-size:14px;color:#5d5748;text-align:right}
+.parr{font-size:30px;font-weight:700;text-align:right}
+.poster-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:14px;font-family:var(--mono);font-size:11px}
+@media (max-width:640px){.prow{grid-template-columns:52px 1fr 36px}.pnote{display:none}.poster{padding:22px 18px 16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="switchbar">
+  <div class="t">開 App — Layout 概念稿<small>同一批捷徑，三個完全唔同嘅世界。「HKIA航班／六合彩」係示範資料，概念稿先用。</small></div>
+  <div class="seg" role="group" aria-label="概念切換">
+    <button type="button" data-go="a" aria-pressed="true">A 出發板</button>
+    <button type="button" data-go="b" aria-pressed="false">B 路線圖</button>
+    <button type="button" data-go="c" aria-pressed="false">C 大字報</button>
+  </div>
+</div>
+<main>
+  <!-- A -->
+  <section class="stage active" id="stage-a" aria-label="概念 A 出發板">
+    <p class="note">引擎：機場／車站出發板。捷徑係班次，目的地就係你要去嘅 app，host 係路線，常用 = 燈著嘅狀態。</p>
+    <div class="board">
+      <div class="board-head">
+        <h2>開 App 出發板<small>DEPARTURES — MY SHORTCUTS</small></h2>
+        <div class="board-clock"><span id="clockA">--:--</span><small>LOCAL TIME</small></div>
+      </div>
+      <div class="bcols" aria-hidden="true"><span>目的地 DESTINATION</span><span>代碼 CODE</span><span class="h-host">路線 ROUTE</span><span class="h-stat">狀態 STATUS</span><span></span></div>
+      <a class="brow" href="https://bmokpy.github.io/bus-eta/"><span class="bdest">出行通HK</span><span class="bcode">BUS·ETA</span><span class="bhost">bmokpy.github.io/bus-eta</span><span class="bstat on">● 常用</span><span class="barr">→</span></a>
+      <a class="brow" href="https://bmokhermes.github.io/exp-todo-list/"><span class="bdest">待辦</span><span class="bcode">TO·DO</span><span class="bhost">bmokhermes.github.io/exp-todo-list</span><span class="bstat on">● 常用</span><span class="barr">→</span></a>
+      <div class="brow"><span class="bdest">HKIA 航班</span><span class="bcode">HKG</span><span class="bhost">示範資料 — 未有公開網址</span><span class="bstat">○ 示範</span><span class="barr">·</span></div>
+      <div class="brow"><span class="bdest">六合彩紀錄</span><span class="bcode">MK6</span><span class="bhost">示範資料 — 未有公開網址</span><span class="bstat">○ 示範</span><span class="barr">·</span></div>
+      <div class="board-foot"><span>撳一行出發 · 撳 / 搜尋（正式版）</span><span>CONCEPT A — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="stage" id="stage-b" aria-label="概念 B 路線圖">
+    <p class="note">引擎：地鐵路線圖。捷徑係沿線車站，常用站係雙圈大站；撳個站就去嗰個 app。手機自動轉直線。</p>
+    <div class="mapbox">
+      <h2>開 App 路線圖</h2>
+      <p class="sub">一條線，四个站，撳站上車。</p>
+      <div class="mapstage">
+        <svg class="mapsvg-h" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M3 20 C 25 8, 42 32, 58 20 S 84 12, 97 20" fill="none" stroke="#0e7c86" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        <svg class="mapsvg-v" viewBox="0 0 100 65" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M18 3 C 15 22, 21 42, 18 62" fill="none" stroke="#0e7c86" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+        <a class="station pinned up s1" style="left:13%;top:33%" href="https://bmokpy.github.io/bus-eta/">
+          <span class="txt"><span class="sname">出行通HK</span><br><span class="shost">bmokpy.github.io</span></span><span class="tick"></span><span class="dot"></span><span class="tag">常用</span>
+        </a>
+        <a class="station pinned s2" style="left:38%;top:66%" href="https://bmokhermes.github.io/exp-todo-list/">
+          <span class="dot"></span><span class="tick"></span><span class="txt"><span class="sname">待辦</span><br><span class="shost">bmokhermes.github.io</span></span>
+        </a>
+        <div class="station demo up s3" style="left:63%;top:43%">
+          <span class="txt"><span class="sname">HKIA航班</span><br><span class="shost">示範站</span></span><span class="tick"></span><span class="dot"></span>
+        </div>
+        <div class="station demo s4" style="left:87%;top:38%">
+          <span class="dot"></span><span class="tick"></span><span class="txt"><span class="sname">六合彩</span><br><span class="shost">示範站</span></span>
+        </div>
+      </div>
+      <div class="map-foot"><span>◆ 雙圈 = 常用站</span><span>CONCEPT B — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="stage" id="stage-c" aria-label="概念 C 大字報">
+    <p class="note">引擎：瑞士／包浩斯海報。成版得排版，巨字編號做主角，紅色只用喺編號同印章。</p>
+    <div class="poster">
+      <div class="poster-top">
+        <h2><span class="thin">開</span>APP<span class="stamp">捷徑</span></h2>
+        <div class="meta">我的捷徑<br><span id="clockC">--:--</span></div>
+      </div>
+      <a class="prow" href="https://bmokpy.github.io/bus-eta/"><span class="pnum">01</span><span class="pname">出行通HK</span><span class="pnote">巴士到站 · 路線規劃</span><span class="parr">→</span></a>
+      <a class="prow" href="https://bmokhermes.github.io/exp-todo-list/"><span class="pnum">02</span><span class="pname">待辦</span><span class="pnote">個人待辦清單</span><span class="parr">→</span></a>
+      <div class="prow"><span class="pnum">03</span><span class="pname">HKIA航班</span><span class="pnote">示範資料</span><span class="parr">·</span></div>
+      <div class="prow"><span class="pnum">04</span><span class="pname">六合彩紀錄</span><span class="pnote">示範資料</span><span class="parr">·</span></div>
+      <div class="poster-foot"><span>撳任何一行直達</span><span>CONCEPT C — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('[data-go]'));
+  function go(id){
+    btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.go===id));});
+    ['a','b','c'].forEach(function(k){document.getElementById('stage-'+k).classList.toggle('active', k===id);});
+    if(location.hash !== '#'+id) history.replaceState(null,'','#'+id);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go);});});
+  var h=(location.hash||'#a').slice(1);
+  if(['a','b','c'].indexOf(h)>=0 && h!=='a') go(h);
+  function tick(){
+    var d=new Date(), p=function(n){return String(n).padStart(2,'0');};
+    var t=p(d.getHours())+':'+p(d.getMinutes());
+    ['clockA','clockC'].forEach(function(id){var e=document.getElementById(id); if(e) e.textContent=t;});
+  }
+  tick(); setInterval(tick,15000);
+})();
+</script>
+</body>
+</html>
