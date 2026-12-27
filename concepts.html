@@ -534,12 +534,113 @@ a.poststamp:hover{transform:rotate(-1.2deg) scale(1.02)}
 .polnote{font-family:var(--mono);font-size:11px;color:#7a715a;margin-top:12px}
 @media (max-width:640px){.polstack{height:350px}.polimg{height:180px}.polimg .pbig{font-size:60px}}
 
+
+/* ===== Z: Vending machine ===== */
+.vndwrap{max-width:520px;margin:0 auto;background:#1b5f78;border-radius:16px;padding:18px;color:#f4efe2;box-shadow:0 16px 32px rgba(10,30,45,.30)}
+.vndhead{background:#f4efe2;color:#16495c;border-radius:8px;padding:10px 14px;font-size:22px;font-weight:800;letter-spacing:.06em;text-align:center}
+.vndbody{display:grid;grid-template-columns:1fr 130px;gap:14px;margin-top:14px}
+.vndgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#0e3746;border-radius:8px;padding:12px}
+.vnditem{position:relative;background:#f7f3e8;border-radius:6px;min-height:96px;padding:10px 8px 24px;color:#2b2718;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.vnditem .vc{font-family:var(--mono);font-size:10px;font-weight:700;color:#a89468;letter-spacing:.14em}
+.vnditem .vn{font-size:15px;font-weight:800;line-height:1.15}
+.vnditem::after{content:"";position:absolute;left:8px;right:8px;bottom:4px;height:8px;background:repeating-linear-gradient(90deg,#8a7c5b 0 3px,transparent 3px 7px);border-radius:2px}
+.vnditem.vend .vn{animation:vdrop .5s ease}
+@keyframes vdrop{50%{transform:translateY(8px) rotate(-3deg)}}
+.vndpanel{display:flex;flex-direction:column;gap:8px}
+.vndcode{min-height:34px;border:1px solid #3a8aa4;border-radius:6px;background:#0e3746;color:#f4efe2;font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer}
+.vndcode:hover{background:#15506a}
+.vndstatus{font-family:var(--mono);font-size:11px;color:#cfeaf2;min-height:28px}
+.vndgo{background:#f4efe2;color:#16495c;text-decoration:none;text-align:center;border-radius:6px;padding:8px;font-size:13px;font-weight:700}
+.vndpickup{margin-top:12px;background:#0e3746;border-radius:8px;padding:12px;min-height:84px;display:flex;align-items:center;justify-content:center}
+.vndtray{width:100%;display:flex;justify-content:center}
+.vndcan{background:var(--canc);color:#fff;border-radius:8px;padding:10px 16px;min-width:140px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.3);animation:canin .4s ease}
+.vndcan b{display:block;font-size:16px}.vndcan span{font-family:var(--mono);font-size:10px;opacity:.8}
+@keyframes canin{from{transform:translateY(-24px);opacity:0}}
+.vndfoot{font-family:var(--mono);font-size:11px;color:#cfeaf2;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:10px}
+@media (max-width:640px){.vndbody{grid-template-columns:1fr}}
+
+/* ===== AA: Baggage carousel ===== */
+.bagwrap{background:#d8d6cb;border-radius:16px;padding:22px;overflow:hidden}
+.baghead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.baghead h2{margin:0;font-size:24px;font-weight:700;color:#2b302e}
+.bagstatus{font-family:var(--mono);font-size:12px;color:#5b615d}
+.bagstage{position:relative;width:100%;aspect-ratio:16/9;min-height:320px;background:#c3c1b6;border-radius:10px;overflow:hidden}
+.bagbelt{position:absolute;left:50%;top:50%;width:min(560px,72%);height:min(270px,72%);transform:translate(-50%,-50%);border:24px solid #4b4f4c;border-radius:999px;box-shadow:inset 0 0 0 6px #666b67}
+.bagrotor{position:absolute;left:50%;top:50%;width:min(560px,72%);height:min(270px,72%);transform:translate(-50%,-50%);pointer-events:none}
+.bag{position:absolute;left:50%;top:50%;width:96px;height:66px;transform:translate(-50%,-50%);border:0;border-radius:8px;cursor:pointer;background:var(--bagc,#0e7c86);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:auto;box-shadow:0 4px 10px rgba(0,0,0,.28)}
+.bag b{font-size:13px;font-weight:800;line-height:1.1;text-align:center;padding:0 4px}
+.bag span{font-family:var(--mono);font-size:9px;opacity:.85}
+.bag:hover{transform:scale(1.08)}
+.bagcenter{position:absolute;left:50%;top:50%;width:min(300px,40%);height:min(110px,34%);transform:translate(-50%,-50%);background:#e8e6db;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#5b615d}
+.baggo{display:inline-block;background:#0e7c86;color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}
+.bagfoot{font-family:var(--mono);font-size:11px;color:#5b615d;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
+@media (max-width:640px){.bagstage{aspect-ratio:4/3;min-height:260px}.bag{width:76px;height:54px}.bag b{font-size:11px}}
+
+/* ===== AB: Alarm clock ===== */
+.almwrap{max-width:440px;margin:0 auto;background:#d6cfbd;border-radius:20px;padding:22px;display:flex;flex-direction:column;align-items:center}
+.almbody{position:relative;width:270px;height:270px;border-radius:50%;background:#f6f2e6;border:12px solid #3a3730;box-shadow:0 12px 26px rgba(30,25,15,.28);display:grid;place-items:center}
+.almbody.ringing{animation:almring .18s ease infinite}
+@keyframes almring{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.almbell{position:absolute;top:-22px;width:70px;height:42px;border-radius:40px 40px 0 0;background:#c07f2a;border:4px solid #3a3730}
+.almbell.l{left:22px;transform:rotate(-25deg)}.almbell.r{right:22px;transform:rotate(25deg)}
+.almface{text-align:center}
+.almdisp{font-family:var(--mono);font-size:48px;font-weight:800;color:#2b2718;line-height:1}
+.almday{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#8a8471;margin-top:6px}
+.almhand{position:absolute;left:50%;top:50%;width:3px;height:78px;background:#2b2718;transform-origin:bottom center;transform:translate(-50%,-100%) rotate(35deg);border-radius:2px}
+.almhand.s{width:2px;height:96px;transform:translate(-50%,-100%) rotate(190deg);background:#c73e26}
+.almlegs{display:flex;gap:130px;margin-top:8px}
+.almlegs i{display:block;width:12px;height:34px;background:#3a3730;border-radius:0 0 6px 6px}
+.almopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:340px;margin-top:16px}
+.almpreset{min-height:44px;border-radius:8px;border:1px solid #8a8471;background:#f6f2e6;color:#2b2718;font-size:13px;font-weight:700;cursor:pointer}
+.almpreset.set{background:#c73e26;color:#fff;border-color:#9a2d1a}
+.almstatus{font-family:var(--mono);font-size:12px;color:#5b5340;min-height:18px;margin-top:10px;text-align:center}
+.almgo{background:#2b2718;color:#f6f2e6;text-decoration:none;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700}
+.almfoot{font-family:var(--mono);font-size:11px;color:#7a715a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
+
+/* ===== AC: Fortune sticks ===== */
+.omkwrap{background:#3a1f18;border-radius:18px;padding:24px;color:#f3e4d0;display:flex;flex-direction:column;align-items:center}
+.omkwrap h2{margin:0 0 4px;font-size:25px;font-weight:700}
+.omksub{margin:0 0 22px;font-size:13px;color:#c7a68e}
+.omkcyl{width:190px;height:210px;background:#8c4a2b;border:4px solid #5c2b18;border-radius:16px 16px 10px 10px;position:relative;display:grid;place-items:center;box-shadow:inset 0 0 0 6px #a65c38}
+.omkcyl.shake{animation:omkshake .2s ease infinite}
+@keyframes omkshake{25%{transform:rotate(-9deg) translateY(-3px)}75%{transform:rotate(9deg) translateY(2px)}}
+.omksticks{position:absolute;top:-58px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+.omksticks i{display:block;width:7px;height:92px;background:#e6d4ae;border-radius:3px 3px 0 0;transform-origin:bottom center;box-shadow:0 0 2px rgba(0,0,0,.25)}
+.omksticks i:nth-child(2n){transform:rotate(6deg)}.omksticks i:nth-child(3n){transform:rotate(-8deg)}
+.omktxt{font-size:20px;font-weight:800;color:#f3e4d0;letter-spacing:.12em}
+.omkshake{margin-top:22px;min-height:48px;padding:12px 28px;border-radius:999px;border:2px solid #e6d4ae;background:#f3e4d0;color:#3a1f18;font-size:15px;font-weight:800;cursor:pointer}
+.omkslip{margin-top:16px;background:#f3e4d0;color:#2b2718;border-radius:6px;padding:14px 26px;text-align:center;min-width:220px;border-left:6px solid var(--stickc,#c07f2a)}
+.omkrank{font-size:12px;font-weight:800;color:#c73e26;letter-spacing:.18em}
+.omkname{font-size:22px;font-weight:800;margin-top:2px}
+.omkstatus{font-family:var(--mono);font-size:12px;color:#c7a68e;min-height:18px;margin-top:12px;text-align:center}
+.omkgo{background:#f3e4d0;color:#3a1f18;text-decoration:none;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:700}
+.omkfoot{font-family:var(--mono);font-size:11px;color:#c7a68e;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:16px}
+
+/* ===== AD: Treasure map ===== */
+.trswrap{background:#e5d8b6;border:1px solid #cab68a;border-radius:14px;padding:24px;color:#4a3a20;position:relative}
+.trswrap h2{margin:0 0 4px;font-size:25px;font-weight:800}
+.trssub{margin:0 0 18px;font-size:13px;color:#8a7450}
+.trsmap{position:relative;aspect-ratio:16/9;min-height:300px;background:repeating-linear-gradient(0deg,transparent 0 calc(33.33% - 1px),rgba(120,90,45,.28) calc(33.33% - 1px) 33.33%),repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(120,90,45,.28) calc(25% - 1px) 25%),#efe4c6;border:3px solid #bda573;border-radius:4px;box-shadow:inset 0 0 40px rgba(130,95,40,.20)}
+.trsmap::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 30% 60%,rgba(150,115,60,.12),transparent 40%)}
+.trscoast{position:absolute;right:0;top:0;bottom:0;width:18%;background:#b7cdd2;border-left:3px dashed #8a7450}
+.trsmountain{position:absolute;left:6%;top:12%;font-size:26px;color:#8a7450;letter-spacing:.2em}
+.trsx{position:absolute;width:56px;height:56px;border:0;background:transparent;cursor:pointer;transform:translate(-50%,-50%);z-index:2}
+.trsx::before,.trsx::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:7px;background:#b53b2a;transform:translate(-50%,-50%) rotate(45deg);border-radius:3px}
+.trsx::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.trsx span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:800;color:#4a3a20;background:rgba(239,228,198,.9);padding:1px 6px;border-radius:4px}
+.trsx.found{transform:translate(-50%,-50%) scale(1.18)}
+.trsx.found::before,.trsx.found::after{background:#0e7c86}
+.trsnote{font-family:var(--mono);font-size:13px;color:#5b4728;min-height:20px;margin-top:14px}
+.trsgo{display:inline-block;background:#0e7c86;color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}
+.trsfoot{font-family:var(--mono);font-size:11px;color:#8a7450;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
+@media (max-width:640px){.trsmap{aspect-ratio:4/3;min-height:260px}.trsx{width:44px;height:44px}.trsx::before,.trsx::after{width:34px}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
 <body>
 <div class="switchbar">
-  <div class="t">開 App — Layout 概念稿<small>同一批捷徑，二十五個完全唔同嘅世界。「HKIA航班／六合彩」係示範資料，概念稿先用。</small></div>
+  <div class="t">開 App — Layout 概念稿<small>同一批捷徑，三十個完全唔同嘅世界。「HKIA航班／六合彩」係示範資料，概念稿先用。</small></div>
   <div class="seg" role="group" aria-label="概念切換">
     <button type="button" data-go="a" aria-pressed="true">A 出發板</button>
     <button type="button" data-go="b" aria-pressed="false">B 路線圖</button>
@@ -566,6 +667,11 @@ a.poststamp:hover{transform:rotate(-1.2deg) scale(1.02)}
     <button type="button" data-go="w" aria-pressed="false">W 收音機</button>
     <button type="button" data-go="x" aria-pressed="false">X 衣架</button>
     <button type="button" data-go="y" aria-pressed="false">Y 拍立得</button>
+    <button type="button" data-go="z" aria-pressed="false">Z 售賣機</button>
+    <button type="button" data-go="aa" aria-pressed="false">AA 行李轉盤</button>
+    <button type="button" data-go="ab" aria-pressed="false">AB 鬧鐘</button>
+    <button type="button" data-go="ac" aria-pressed="false">AC 求籤筒</button>
+    <button type="button" data-go="ad" aria-pressed="false">AD 尋寶圖</button>
   </div>
 </div>
 <main>
@@ -1029,19 +1135,123 @@ a.poststamp:hover{transform:rotate(-1.2deg) scale(1.02)}
       <p class="polnote">一次得兩張 · 撳相直達</p>
     </div>
   </section>
+
+  <!-- Z -->
+  <section class="stage" id="stage-z" aria-label="概念 Z 自動售賣機">
+    <p class="note">引擎：自動售賣機。揀貨道編號（A1–B2），螺旋轉、罐跌落攞貨口，再撳罐拎走。</p>
+    <div class="vndwrap">
+      <div class="vndhead">開 APP · VENDING</div>
+      <div class="vndbody">
+        <div class="vndgrid">
+          <div class="vnditem" id="vndA1"><span class="vc">A1</span><span class="vn">出行通HK</span></div>
+          <div class="vnditem" id="vndA2"><span class="vc">A2</span><span class="vn">待辦</span></div>
+          <div class="vnditem" id="vndB1"><span class="vc">B1</span><span class="vn">HKIA航班</span></div>
+          <div class="vnditem" id="vndB2"><span class="vc">B2</span><span class="vn">六合彩</span></div>
+        </div>
+        <div class="vndpanel">
+          <button type="button" class="vndcode" data-code="A1" data-color="#0e7c86" data-name="出行通HK" data-href="https://bmokpy.github.io/bus-eta/">A1 出行通HK</button>
+          <button type="button" class="vndcode" data-code="A2" data-color="#c07f2a" data-name="待辦" data-href="https://bmokhermes.github.io/exp-todo-list/">A2 待辦</button>
+          <button type="button" class="vndcode" data-code="B1" data-name="HKIA航班">B1 HKG 示範</button>
+          <button type="button" class="vndcode" data-code="B2" data-name="六合彩紀錄">B2 MK6 示範</button>
+          <p class="vndstatus" id="vndStatus" role="status">撳貨道碼</p>
+          <a class="vndgo" id="vndGo" href="#" hidden>攞走 →</a>
+        </div>
+      </div>
+      <div class="vndpickup"><div class="vndtray" id="vndTray"><span style="font-family:var(--mono);font-size:11px;color:#7ba8b8">PICKUP TRAY</span></div></div>
+      <div class="vndfoot"><span>落貨先至攞得走</span><span>CONCEPT Z — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- AA -->
+  <section class="stage" id="stage-aa" aria-label="概念 AA 行李轉盤">
+    <p class="note">引擎：機場行李轉盤。四件行李不停轉，等到你嗰件轉到面前就撳佢拎走，再出「出發」掣。</p>
+    <div class="bagwrap">
+      <div class="baghead"><h2>行李轉盤 3</h2><span class="bagstatus" id="bagStatus" role="status">等你嘅行李 …</span></div>
+      <div class="bagstage">
+        <div class="bagbelt"></div>
+        <div class="bagrotor" id="bagRotor">
+          <button type="button" class="bag" style="--bagc:#0e7c86" data-angle="0" data-name="出行通HK" data-href="https://bmokpy.github.io/bus-eta/"><b>出行通HK</b><span>BUS·ETA</span></button>
+          <button type="button" class="bag" style="--bagc:#c07f2a" data-angle="90" data-name="待辦" data-href="https://bmokhermes.github.io/exp-todo-list/"><b>待辦</b><span>TO·DO</span></button>
+          <button type="button" class="bag" style="--bagc:#5a7186" data-angle="180" data-name="HKIA航班"><b>HKIA航班</b><span>示範</span></button>
+          <button type="button" class="bag" style="--bagc:#b0563a" data-angle="270" data-name="六合彩紀錄"><b>六合彩</b><span>示範</span></button>
+        </div>
+        <div class="bagcenter">BAGGAGE<br>CAROUSEL</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px"><a class="baggo" id="bagGo" href="#" hidden>出發 →</a></div>
+      <div class="bagfoot"><span>撳住轉緊嘅行李拎走</span><span>CONCEPT AA — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- AB -->
+  <section class="stage" id="stage-ab" aria-label="概念 AB 鬧鐘">
+    <p class="note">引擎：復古雙鈴鬧鐘。揀個時間掣，鬧鐘設定、響鈴搖晃，先可以「關鬧鐘並出發」。</p>
+    <div class="almwrap">
+      <div class="almbody" id="almBody">
+        <span class="almbell l"></span><span class="almbell r"></span>
+        <span class="almhand"></span><span class="almhand s"></span>
+        <div class="almface"><div class="almdisp" id="almDisp">07:00</div><div class="almday">SHORTCUT ALARM</div></div>
+      </div>
+      <div class="almlegs"><i></i><i></i></div>
+      <div class="almopts">
+        <button type="button" class="almpreset" data-time="07:00" data-name="出行通HK" data-href="https://bmokpy.github.io/bus-eta/">07:00 出行通HK</button>
+        <button type="button" class="almpreset" data-time="09:30" data-name="待辦" data-href="https://bmokhermes.github.io/exp-todo-list/">09:30 待辦</button>
+        <button type="button" class="almpreset" data-time="18:15" data-name="HKIA航班">18:15 HKG 示範</button>
+        <button type="button" class="almpreset" data-time="21:00" data-name="六合彩紀錄">21:00 MK6 示範</button>
+      </div>
+      <p class="almstatus" id="almStatus" role="status">揀個時間設鬧鐘</p>
+      <a class="almgo" id="almGo" href="#" hidden>關鬧鐘並出發 →</a>
+      <div class="almfoot"><span>鬧鐘響先出發</span><span>CONCEPT AB — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- AC -->
+  <section class="stage" id="stage-ac" aria-label="概念 AC 求籤筒">
+    <p class="note">引擎：廟宇求籤筒。撳「搖一搖」，竹籤齊震、跌出一支，解籤就係去嗰個 app。</p>
+    <div class="omkwrap">
+      <h2>捷徑靈籤</h2><p class="omksub">心中諗住要去邊，再搖筒。</p>
+      <div class="omkcyl" id="omkCyl">
+        <div class="omksticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="omktxt">捷徑</span>
+      </div>
+      <button type="button" class="omkshake" id="omkShake">搖一搖</button>
+      <div class="omkslip" id="omkSlip" hidden><div class="omkrank">大吉</div><div class="omkname">出行通HK</div></div>
+      <p class="omkstatus" id="omkStatus" role="status">等緊一支籤</p>
+      <a class="omkgo" id="omkGo" href="#" hidden>解籤 →</a>
+      <div class="omkfoot"><span>隨機抽 · 可以再搖</span><span>CONCEPT AC — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- AD -->
+  <section class="stage" id="stage-ad" aria-label="概念 AD 尋寶圖">
+    <p class="note">引擎：尋寶圖。四個紅 X 散喺摺痕地圖度，撳 X 掘寶，掘到先出「開箱」掣。</p>
+    <div class="trswrap">
+      <h2>捷徑尋寶圖</h2><p class="trssub">X 標記 = 寶藏，撳一個掘落去。</p>
+      <div class="trsmap">
+        <div class="trscoast"></div>
+        <span class="trsmountain">▲ ▲ ▲</span>
+        <button type="button" class="trsx" style="left:24%;top:30%" data-name="出行通HK" data-href="https://bmokpy.github.io/bus-eta/"><span>出行通HK</span></button>
+        <button type="button" class="trsx" style="left:62%;top:58%" data-name="待辦" data-href="https://bmokhermes.github.io/exp-todo-list/"><span>待辦</span></button>
+        <button type="button" class="trsx" style="left:38%;top:76%" data-name="HKIA航班"><span>HKIA航班</span></button>
+        <button type="button" class="trsx" style="left:78%;top:24%" data-name="六合彩紀錄"><span>六合彩</span></button>
+      </div>
+      <p class="trsnote" id="trsNote" role="status">揀個 X 開始掘</p>
+      <a class="trsgo" id="trsGo" href="#" hidden>開箱 →</a>
+      <div class="trsfoot"><span>紅 X = 真捷徑 · 掘到先開得</span><span>CONCEPT AD — NOT DEPLOYED</span></div>
+    </div>
+  </section>
 </main>
 <script>
 (function(){
   var btns=[].slice.call(document.querySelectorAll('[data-go]'));
   function go(id){
     btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.go===id));});
-    ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y'].forEach(function(k){document.getElementById('stage-'+k).classList.toggle('active', k===id);});
+    ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z','aa','ab','ac','ad'].forEach(function(k){document.getElementById('stage-'+k).classList.toggle('active', k===id);});
     if(id==='n') setTimeout(tvNow, 0);
     if(location.hash !== '#'+id) history.replaceState(null,'','#'+id);
   }
   btns.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go);});});
   var h=(location.hash||'#a').slice(1);
-  if(['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y'].indexOf(h)>=0 && h!=='a') go(h);
+  if(['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z','aa','ab','ac','ad'].indexOf(h)>=0 && h!=='a') go(h);
   [].forEach.call(document.querySelectorAll('.dkey'), function(k){
     k.addEventListener('click', function(){
       var scr=document.getElementById('dialScreen');
@@ -1413,6 +1623,125 @@ a.poststamp:hover{transform:rotate(-1.2deg) scale(1.02)}
   }
   polShow();
   document.getElementById('polNext').addEventListener('click', function(){ polIdx = (polIdx+1) % polStack.length; polShow(); });
+  /* --- Z vending machine --- */
+  var vndBusy = false;
+  [].forEach.call(document.querySelectorAll('.vndcode'), function(b){
+    b.addEventListener('click', function(){
+      if(vndBusy) return;
+      vndBusy = true;
+      var slot = document.getElementById('vnd' + b.dataset.code);
+      var st = document.getElementById('vndStatus');
+      var tray = document.getElementById('vndTray');
+      var go = document.getElementById('vndGo');
+      go.hidden = true; tray.innerHTML = '';
+      document.querySelectorAll('.vnditem').forEach(function(x){ x.classList.remove('vend'); });
+      st.textContent = '輸入 ' + b.dataset.code + ' … 落貨中';
+      slot.classList.add('vend');
+      setTimeout(function(){
+        st.textContent = '叮！' + b.dataset.name + ' 跌咗落攞貨口';
+        tray.innerHTML = '<div class="vndcan" style="--canc:'+b.dataset.color+'"><b>'+b.dataset.name+'</b><span>'+b.dataset.code+'</span></div>';
+        if(b.dataset.href){ go.textContent = '攞走：'+b.dataset.name+' →'; go.href = b.dataset.href; go.hidden = false; }
+        else { st.textContent += '（示範貨道）'; }
+        slot.classList.remove('vend'); vndBusy = false;
+      }, 900);
+    });
+  });
+  /* --- AA baggage carousel --- */
+  var bagAngle = 0, bagBusy = false;
+  var bagRotor = document.getElementById('bagRotor');
+  var bagLoop = setInterval(function(){
+    if(!document.getElementById('stage-aa').classList.contains('active')) return;
+    bagAngle = (bagAngle + 0.35) % 360;
+    var belt = document.querySelector('.bagbelt');
+    if(!belt) return;
+    var rx = belt.clientWidth/2 - 34, ry = belt.clientHeight/2 - 24;
+    [].forEach.call(bagRotor.querySelectorAll('.bag'), function(b){
+      var a = (parseFloat(b.dataset.angle) + bagAngle) * Math.PI/180;
+      var x = rx*Math.cos(a), y = ry*Math.sin(a);
+      b.style.transform = 'translate(calc(-50% + ' + x.toFixed(1) + 'px), calc(-50% + ' + y.toFixed(1) + 'px))';
+    });
+  }, 30);
+  [].forEach.call(document.querySelectorAll('.bag'), function(b){
+    b.addEventListener('click', function(){
+      if(bagBusy) return;
+      var st = document.getElementById('bagStatus');
+      var go = document.getElementById('bagGo');
+      go.hidden = true;
+      st.textContent = '攞緊「'+b.dataset.name+'」嘅行李 …';
+      bagBusy = true;
+      setTimeout(function(){
+        st.textContent = b.dataset.href ? '拎到啦：'+b.dataset.name : '「'+b.dataset.name+'」係示範行李';
+        if(b.dataset.href){ go.textContent = '出發：'+b.dataset.name+' →'; go.href = b.dataset.href; go.hidden = false; }
+        bagBusy = false;
+      }, 500);
+    });
+  });
+  /* --- AB alarm clock --- */
+  var almBusy = false;
+  [].forEach.call(document.querySelectorAll('.almpreset'), function(b){
+    b.addEventListener('click', function(){
+      if(almBusy) return;
+      almBusy = true;
+      var body = document.getElementById('almBody');
+      var disp = document.getElementById('almDisp');
+      var st = document.getElementById('almStatus');
+      var go = document.getElementById('almGo');
+      go.hidden = true; body.classList.remove('ringing');
+      document.querySelectorAll('.almpreset').forEach(function(x){ x.classList.remove('set'); });
+      b.classList.add('set');
+      disp.textContent = b.dataset.time;
+      st.textContent = '鬧鐘設定咗 ' + b.dataset.time + ' …';
+      setTimeout(function(){
+        body.classList.add('ringing');
+        st.textContent = '鈴鈴鈴！' + b.dataset.name + ' 到時間';
+        if(b.dataset.href){ go.textContent = '關鬧鐘並出發 →'; go.href = b.dataset.href; go.hidden = false; }
+        else { st.textContent += '（示範鬧鐘）'; }
+        setTimeout(function(){ body.classList.remove('ringing'); almBusy = false; }, 2200);
+      }, 900);
+    });
+  });
+  /* --- AC fortune sticks --- */
+  var omkBusy = false;
+  document.getElementById('omkShake').addEventListener('click', function(){
+    if(omkBusy) return;
+    omkBusy = true;
+    var cyl = document.getElementById('omkCyl');
+    var st = document.getElementById('omkStatus');
+    var slip = document.getElementById('omkSlip');
+    var go = document.getElementById('omkGo');
+    go.hidden = true; slip.hidden = true;
+    cyl.classList.add('shake');
+    st.textContent = '搖筒中 …';
+    setTimeout(function(){
+      cyl.classList.remove('shake');
+      var options = [
+        {n:'出行通HK', href:'https://bmokpy.github.io/bus-eta/', c:'#0e7c86', k:'大吉'},
+        {n:'待辦', href:'https://bmokhermes.github.io/exp-todo-list/', c:'#c07f2a', k:'中吉'},
+        {n:'HKIA航班', href:'', c:'#5a7186', k:'示範'},
+        {n:'六合彩紀錄', href:'', c:'#b0563a', k:'示範'}
+      ];
+      var r = options[Math.floor(Math.random()*options.length)];
+      document.getElementById('omkSlip').style.setProperty('--stickc', r.c);
+      slip.querySelector('.omkrank').textContent = r.k;
+      slip.querySelector('.omkname').textContent = r.n;
+      slip.hidden = false;
+      st.textContent = '抽到「' + r.k + '」— ' + r.n;
+      if(r.href){ go.textContent = '解籤：'+r.n+' →'; go.href = r.href; go.hidden = false; }
+      omkBusy = false;
+    }, 950);
+  });
+  /* --- AD treasure map --- */
+  [].forEach.call(document.querySelectorAll('.trsx'), function(x){
+    x.addEventListener('click', function(){
+      var note = document.getElementById('trsNote');
+      var go = document.getElementById('trsGo');
+      go.hidden = true;
+      document.querySelectorAll('.trsx').forEach(function(t){ t.classList.remove('found'); });
+      x.classList.add('found');
+      note.textContent = x.dataset.href ? '挖到寶：「'+x.dataset.name+'」' : '「'+x.dataset.name+'」係示範寶藏';
+      if(x.dataset.href){ go.textContent = '開箱：'+x.dataset.name+' →'; go.href = x.dataset.href; go.hidden = false; }
+    });
+  });
   function tick(){
     var d=new Date(), p=function(n){return String(n).padStart(2,'0');};
     var t=p(d.getHours())+':'+p(d.getMinutes());
