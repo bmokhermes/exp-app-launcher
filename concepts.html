@@ -385,12 +385,64 @@ a.poststamp:hover{transform:rotate(-1.2deg) scale(1.02)}
 .album .footline{font-family:var(--mono);font-size:11px;color:#7783ad;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:16px}
 @media (max-width:640px){.poststampgrid{grid-template-columns:1fr}}
 
+
+/* ===== R: Elevator ===== */
+.elevwrap{max-width:560px;margin:0 auto;background:#2c3038;border-radius:16px;padding:20px;color:#e8e4d8;display:grid;grid-template-columns:1fr 220px;gap:18px}
+.elevpanel{background:#1c1f26;border:1px solid #3c424e;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.elevdisp{background:#0a1612;border:2px solid #25463a;border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:34px;font-weight:700;color:#5fe3b3;text-align:right;line-height:1}
+.elevarr{font-family:var(--mono);font-size:11px;color:#5fe3b3;letter-spacing:.14em;text-align:right}
+.floorlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.floorbtn{min-height:64px;border-radius:10px;border:1px solid #4a5263;background:#333944;color:#e8e4d8;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background-color .15s ease}
+.floorbtn:hover{background:#3d4452}
+.floorbtn.active{background:#c07f2a;border-color:#e2aa53;color:#1a1610}
+.floorbtn .fnum{font-family:var(--mono);font-size:16px;font-weight:700}
+.floorbtn .flab{font-size:12px;font-weight:600}
+.floorbtn.demo{opacity:.55}
+.elevmsg{font-family:var(--mono);font-size:12px;color:#8b96ab;min-height:18px}
+.elevgo{display:inline-block;background:#0e7c86;color:#fff;text-decoration:none;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;text-align:center}
+.elevcab{background:repeating-linear-gradient(#59534a 0 26px,#514b42 26px 30px);border:1px solid #666055;border-radius:10px;position:relative;overflow:hidden;min-height:260px;display:flex;align-items:center;justify-content:center}
+.elevcab .mirror{position:absolute;inset:16px;border:4px solid #8a8378;border-radius:6px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02))}
+.elevcab .cabt{position:relative;z-index:1;font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:#ece5d2;background:#2c2a26;padding:5px 10px;border-radius:4px}
+.elevfoot{grid-column:1/-1;font-family:var(--mono);font-size:11px;color:#7783ad;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:640px){.elevwrap{grid-template-columns:1fr}.elevcab{min-height:110px}}
+
+/* ===== S: Tear-off pad ===== */
+.padarea{background:#d8d2c1;border-radius:18px;padding:26px;display:flex;flex-direction:column;align-items:center}
+.padtop{width:100%;max-width:480px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#5b5340;font-family:var(--mono);font-size:12px}
+.padtop h2{margin:0;font-family:var(--sans);font-size:24px;font-weight:800;color:#2b2718}
+.padstack{position:relative;max-width:480px;width:100%;height:290px;margin-bottom:16px}
+.tear{position:absolute;left:0;right:0;top:0;min-height:210px;background:#fffdf5;border:1px solid #e0d9c2;border-radius:5px 5px 0 0;padding:22px 24px 26px;box-shadow:0 4px 10px rgba(50,40,10,.18);color:#2b2718;text-decoration:none}
+.tear::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:radial-gradient(circle at 8px 0,transparent 5px,#fffdf5 5.5px) repeat-x;background-size:16px 10px}
+.tear .tno{font-family:var(--mono);font-size:11px;color:#a89468;letter-spacing:.14em}
+.tear .tname{display:block;font-size:30px;font-weight:800;margin:8px 0 4px}
+.tear .thost{font-family:var(--mono);font-size:12px;color:#8a8471}
+.tear .tline{margin-top:16px;border-top:1px dashed #d8d2c1;padding-top:10px;font-size:13px;color:#6b6450}
+.tear.ripping{animation:rip .42s ease forwards}
+@keyframes rip{to{transform:translateY(-70px) rotate(-14deg);opacity:0}}
+.padbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.padbtn{min-height:44px;padding:10px 20px;border-radius:8px;border:1.5px solid #4a3f22;cursor:pointer;font-weight:700;font-size:14px}
+.padbtn.primary{background:#c73e26;color:#fff;border-color:#9a2d1a}
+.padbtn.ghost{background:transparent;color:#4a3f22}
+.padnote{font-family:var(--mono);font-size:12px;color:#6b6450;margin:12px 0 0;text-align:center;min-height:16px}
+
+/* ===== T: Barometer ===== */
+.bari{background:#eceae2;border:1px solid #d5d1c2;border-radius:20px;max-width:520px;margin:0 auto;padding:44px 34px 30px;color:#1f201d;text-align:center;min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.bariloc{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:#8a887b}
+.bari h2{margin:0;font-size:clamp(70px,14vw,128px);font-weight:300;line-height:1;letter-spacing:-.03em}
+.bari .barititle{font-size:16px;font-weight:500;color:#5b5a51;margin-top:8px}
+.bari .bariclock{font-family:var(--mono);font-size:24px;font-variant-numeric:tabular-nums;color:#1f201d}
+.baridial{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.baridial a{width:44px;height:44px;border-radius:50%;border:1px solid #c3bfb0;text-decoration:none;display:grid;place-items:center;font-size:12px;font-weight:700;color:#5b5a51;background:#f7f5ee}
+.baridial a.on{background:#1f201d;color:#eceae2;border-color:#1f201d}
+.bari .footline{font-family:var(--mono);font-size:11px;color:#8a887b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:640px){.bari{padding:30px 20px 22px}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
 <body>
 <div class="switchbar">
-  <div class="t">開 App — Layout 概念稿<small>同一批捷徑，十七個完全唔同嘅世界。「HKIA航班／六合彩」係示範資料，概念稿先用。</small></div>
+  <div class="t">開 App — Layout 概念稿<small>同一批捷徑，二十個完全唔同嘅世界。「HKIA航班／六合彩」係示範資料，概念稿先用。</small></div>
   <div class="seg" role="group" aria-label="概念切換">
     <button type="button" data-go="a" aria-pressed="true">A 出發板</button>
     <button type="button" data-go="b" aria-pressed="false">B 路線圖</button>
@@ -409,6 +461,9 @@ a.poststamp:hover{transform:rotate(-1.2deg) scale(1.02)}
     <button type="button" data-go="o" aria-pressed="false">O 隨身聽</button>
     <button type="button" data-go="p" aria-pressed="false">P 飛行棋</button>
     <button type="button" data-go="q" aria-pressed="false">Q 郵票冊</button>
+    <button type="button" data-go="r" aria-pressed="false">R 電梯</button>
+    <button type="button" data-go="s" aria-pressed="false">S 撕頁便條</button>
+    <button type="button" data-go="t" aria-pressed="false">T 晴雨表</button>
   </div>
 </div>
 <main>
@@ -729,19 +784,72 @@ a.poststamp:hover{transform:rotate(-1.2deg) scale(1.02)}
       <div class="footline"><span>齒孔邊 · 面值 = 代碼</span><span>CONCEPT Q — NOT DEPLOYED</span></div>
     </div>
   </section>
+
+  <!-- R -->
+  <section class="stage" id="stage-r" aria-label="概念 R 電梯">
+    <p class="note">引擎：電梯控制面板。揀樓層 = 揀 app，數字會逐層跳到目的地，叮一聲先出「出去」掣。</p>
+    <div class="elevwrap">
+      <div class="elevpanel">
+        <div class="elevdisp" id="liftDisp">01</div>
+        <div class="elevarr">FLOOR <span id="liftFloor">01</span> · STANDBY</div>
+        <div class="floorlist">
+          <button type="button" class="floorbtn active" data-floor="1" data-name="HOME"><span class="fnum">G</span><span class="flab">呢度</span></button>
+          <button type="button" class="floorbtn" data-floor="5" data-name="出行通HK" data-href="https://bmokpy.github.io/bus-eta/"><span class="fnum">5/F</span><span class="flab">出行通HK</span></button>
+          <button type="button" class="floorbtn" data-floor="8" data-name="待辦" data-href="https://bmokhermes.github.io/exp-todo-list/"><span class="fnum">8/F</span><span class="flab">待辦</span></button>
+          <button type="button" class="floorbtn demo" data-floor="12" data-name="HKIA航班"><span class="fnum">12/F</span><span class="flab">HKIA航班</span></button>
+          <button type="button" class="floorbtn demo" data-floor="15" data-name="六合彩紀錄"><span class="fnum">15/F</span><span class="flab">六合彩</span></button>
+        </div>
+        <p class="elevmsg" id="liftMsg" role="status">揀一層樓</p>
+        <a class="elevgo" id="liftGo" href="#" hidden>出去 →</a>
+      </div>
+      <div class="elevcab" aria-hidden="true"><div class="mirror"></div><span class="cabt">LIFT · 4 PERSONS</span></div>
+      <div class="elevfoot"><span>選層 = 選捷徑 · 叮先出去</span><span>CONCEPT R — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- S -->
+  <section class="stage" id="stage-s" aria-label="概念 S 撕頁便條">
+    <p class="note">引擎：撕頁便條簿。每次撕走最頂嗰張，先見到下一張；一次只顯示三張，唔會一次過攤晒所有 app。</p>
+    <div class="padarea">
+      <div class="padtop"><h2>今日便條</h2><span id="padCount">剩低 4 張</span></div>
+      <div class="padstack" id="padStack">
+        <a class="tear" href="https://bmokpy.github.io/bus-eta/"><span class="tno">NO. 01 · 出行</span><span class="tname">出行通HK</span><span class="thost">bmokpy.github.io/bus-eta</span><span class="tline">巴士到站 · 路線規劃</span></a>
+        <a class="tear" href="https://bmokhermes.github.io/exp-todo-list/"><span class="tno">NO. 02 · 記事</span><span class="tname">待辦</span><span class="thost">bmokhermes.github.io/exp-todo-list</span><span class="tline">個人待辦清單</span></a>
+        <div class="tear"><span class="tno">NO. 03 · 示範</span><span class="tname">HKIA航班</span><span class="thost">未有公開網址</span><span class="tline">示範便條</span></div>
+        <div class="tear"><span class="tno">NO. 04 · 示範</span><span class="tname">六合彩紀錄</span><span class="thost">未有公開網址</span><span class="tline">示範便條</span></div>
+      </div>
+      <div class="padbtns"><button type="button" class="padbtn primary" id="tearBtn">撕走最頂一張</button><button type="button" class="padbtn ghost" id="padReset">裝返一疊</button></div>
+      <p class="padnote" id="padNote" role="status">撳便條直達，或者撕走佢</p>
+    </div>
+  </section>
+
+  <!-- T -->
+  <section class="stage" id="stage-t" aria-label="概念 T 晴雨表">
+    <p class="note">引擎：掛牆氣壓／晴雨表。全頁得一個大字、時間、同底下一排撥盤；二十個概念入面最靜，唔想見到列表就用呢個。</p>
+    <div class="bari">
+      <div class="bariloc">HONG KONG · MY DESK</div>
+      <div><div class="bariclock" id="bariClock">--:--</div><h2>開 App</h2><div class="barititle">選一個目的地</div></div>
+      <div class="baridial">
+        <a class="on" href="https://bmokpy.github.io/bus-eta/" title="出行通HK">行</a>
+        <a href="https://bmokhermes.github.io/exp-todo-list/" title="待辦">辦</a>
+        <span style="display:grid;place-items:center;width:44px;height:44px;font-family:var(--mono);font-size:11px;color:#b0ac9e">示範</span>
+      </div>
+      <div class="footline"><span>少少信息，快快出發</span><span>CONCEPT T — NOT DEPLOYED</span></div>
+    </div>
+  </section>
 </main>
 <script>
 (function(){
   var btns=[].slice.call(document.querySelectorAll('[data-go]'));
   function go(id){
     btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.go===id));});
-    ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q'].forEach(function(k){document.getElementById('stage-'+k).classList.toggle('active', k===id);});
+    ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t'].forEach(function(k){document.getElementById('stage-'+k).classList.toggle('active', k===id);});
     if(id==='n') setTimeout(tvNow, 0);
     if(location.hash !== '#'+id) history.replaceState(null,'','#'+id);
   }
   btns.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go);});});
   var h=(location.hash||'#a').slice(1);
-  if(['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q'].indexOf(h)>=0 && h!=='a') go(h);
+  if(['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t'].indexOf(h)>=0 && h!=='a') go(h);
   [].forEach.call(document.querySelectorAll('.dkey'), function(k){
     k.addEventListener('click', function(){
       var scr=document.getElementById('dialScreen');
@@ -951,10 +1059,66 @@ a.poststamp:hover{transform:rotate(-1.2deg) scale(1.02)}
       }
     }, 80);
   });
+  /* --- R elevator --- */
+  var liftTimer = null;
+  [].forEach.call(document.querySelectorAll('.floorbtn'), function(b){
+    b.addEventListener('click', function(){
+      if(b.classList.contains('active')) return;
+      document.querySelectorAll('.floorbtn').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      var disp = document.getElementById('liftDisp');
+      var msg = document.getElementById('liftMsg');
+      var go = document.getElementById('liftGo');
+      var from = parseInt(document.getElementById('liftFloor').textContent, 10) || 1;
+      var to = parseInt(b.dataset.floor, 10);
+      msg.textContent = '前往 ' + b.dataset.name + ' …';
+      go.hidden = true;
+      clearInterval(liftTimer);
+      var cur = from, dir = to > cur ? 1 : -1;
+      liftTimer = setInterval(function(){
+        cur += dir;
+        disp.textContent = String(cur).padStart(2,'0');
+        if(cur === to){
+          clearInterval(liftTimer);
+          document.getElementById('liftFloor').textContent = String(cur);
+          msg.textContent = '叮 — 到達 ' + b.dataset.name;
+          if(b.dataset.href){ go.textContent = '出去：'+b.dataset.name+' →'; go.href = b.dataset.href; go.hidden = false; }
+          else { msg.textContent += '（示範樓層）'; }
+        }
+      }, 160);
+    });
+  });
+  /* --- S tear-off pad --- */
+  var padStack = [].slice.call(document.querySelectorAll('.tear'));
+  var padIdx = 0;
+  function padShow(){
+    padStack.forEach(function(el, i){
+      el.style.display = (i >= padIdx && i < padIdx+3) ? 'block' : 'none';
+      el.style.zIndex = String(30-i);
+      el.style.transform = 'rotate(' + ((i%2===0)?-1.4:1.8) + 'deg)';
+    });
+    var left = padStack.length - padIdx;
+    document.getElementById('padCount').textContent = '剩低 ' + left + ' 張';
+  }
+  padShow();
+  document.getElementById('tearBtn').addEventListener('click', function(){
+    if(padIdx >= padStack.length-1){
+      document.getElementById('padNote').textContent = '撕到尾啦 — 撳「裝返一疊」重嚟';
+      return;
+    }
+    var top = padStack[padIdx];
+    top.classList.add('ripping');
+    setTimeout(function(){
+      top.classList.remove('ripping');
+      padIdx++; padShow();
+      document.getElementById('padNote').textContent = '上一張已經撕走';
+    }, 420);
+  });
+  document.getElementById('padReset').addEventListener('click', function(){ padIdx = 0; padShow(); document.getElementById('padNote').textContent = '裝返一疊'; });
   function tick(){
     var d=new Date(), p=function(n){return String(n).padStart(2,'0');};
     var t=p(d.getHours())+':'+p(d.getMinutes());
-    ['clockA','clockC'].forEach(function(id){var e=document.getElementById(id); if(e) e.textContent=t;});
+    ['clockA','clockC','bariClock'].forEach(function(id){var e=document.getElementById(id); if(e) e.textContent=t;});
   }
   tick(); setInterval(tick,15000);
 })();
