@@ -635,12 +635,185 @@ a.poststamp:hover{transform:rotate(-1.2deg) scale(1.02)}
 .trsfoot{font-family:var(--mono);font-size:11px;color:#8a7450;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
 @media (max-width:640px){.trsmap{aspect-ratio:4/3;min-height:260px}.trsx{width:44px;height:44px}.trsx::before,.trsx::after{width:34px}}
 
+
+/* ===== AE: ATM ===== */
+.atmwrap{max-width:480px;margin:0 auto;background:#8f9aa6;border-radius:16px;padding:18px;color:#e9f2f8}
+.atmtop{background:#1b4570;color:#fff;border-radius:8px;padding:11px 14px;font-size:20px;font-weight:800;letter-spacing:.06em}
+.atmbody{display:grid;grid-template-columns:1fr 150px;gap:14px;margin-top:14px}
+.atmscreen{background:#0b2a3d;border:4px solid #385d7a;border-radius:8px;min-height:140px;padding:16px;font-family:var(--mono);color:#7fe6c0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.atmscreen b{font-size:20px;font-family:var(--sans)}
+.atmscreen span{font-size:11px;color:#5aa892;letter-spacing:.14em}
+.atmkeys{display:flex;flex-direction:column;gap:8px}
+.atmopt{min-height:42px;border:1px solid #5a6b7d;border-radius:6px;background:#dfe7ee;color:#1b3045;font-size:13px;font-weight:700;cursor:pointer}
+.atmopt:hover{background:#fff}
+.atmstatus{font-family:var(--mono);font-size:11px;color:#1b3045;min-height:18px;margin-top:10px}
+.atmgo{display:inline-block;background:#1b4570;color:#fff;text-decoration:none;border-radius:6px;padding:8px 14px;font-size:13px;font-weight:700}
+.atmslot{margin-top:12px;background:#384d61;border-radius:6px;padding:12px 14px;font-family:var(--mono);font-size:11px;color:#b9cbd8;letter-spacing:.14em}
+.atmfoot{font-family:var(--mono);font-size:11px;color:#1b3045;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:10px}
+@media (max-width:640px){.atmbody{grid-template-columns:1fr}}
+
+/* ===== AF: Library card ===== */
+.libwrap{max-width:560px;margin:0 auto;background:#f3ead2;border:1px solid #d8c9a4;border-radius:12px;padding:22px}
+.libcard{background:#fdf9ec;border:2px solid #b8a57a;border-radius:8px;padding:18px 20px}
+.libhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid #b8a57a;padding-bottom:10px}
+.libhead h2{margin:0;font-size:22px;font-weight:800;color:#4a3a20}
+.libhead span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#8a7450}
+.librows{margin-top:10px}
+.librow{display:grid;grid-template-columns:1fr 96px;gap:10px;align-items:center;padding:11px 6px;border-bottom:1px dashed #d8c9a4;cursor:pointer;color:#4a3a20}
+.librow:hover{background:#f7f1de}
+.librow.stamped{background:#fdf0e2}
+.libname{font-size:16px;font-weight:700}
+.libcode{font-family:var(--mono);font-size:10px;color:#8a7450}
+.libdue{font-family:var(--mono);font-size:11px;color:#a89468;text-align:right}
+.libstamp{margin-top:14px;border:2px solid #b53b2a;color:#b53b2a;border-radius:4px;padding:6px 12px;display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;transform:rotate(-3deg)}
+.libmsg{font-family:var(--mono);font-size:12px;color:#5b4728;margin-top:10px;min-height:18px}
+.libgo{display:inline-block;background:#4a3a20;color:#fdf9ec;text-decoration:none;border-radius:6px;padding:8px 14px;font-size:13px;font-weight:700}
+.libfoot{font-family:var(--mono);font-size:11px;color:#8a7450;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
+
+/* ===== AG: Washing machine ===== */
+.wshwrap{max-width:430px;margin:0 auto;background:#e4e5e0;border-radius:16px;padding:20px;color:#2b302e}
+.wshhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.wshhead h2{margin:0;font-size:21px;font-weight:700}
+.wshpanel{background:#f7f7f3;border:1px solid #cfd1ca;border-radius:10px;padding:16px;display:flex;gap:16px;align-items:center}
+.wshdrum{width:156px;height:156px;flex:none;border-radius:50%;background:#bcc3c7;border:9px solid #8d989e;box-shadow:inset 0 0 0 8px #6d797f;display:grid;place-items:center;position:relative;overflow:hidden}
+.wshdrum.spin::after{content:"";position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle,#e8ecee 0 25%,transparent 26%),repeating-conic-gradient(from 0deg,rgba(255,255,255,.35) 0 18deg,transparent 18deg 36deg);animation:wshspin .7s linear infinite}
+@keyframes wshspin{to{transform:rotate(360deg)}}
+.wshprogs{display:flex;flex-direction:column;gap:8px;flex:1}
+.wshprog{min-height:40px;border:1px solid #aeb5b9;border-radius:6px;background:#fff;color:#2b302e;font-size:13px;font-weight:700;cursor:pointer}
+.wshprog:hover{background:#e8f0f3}
+.wshstatus{font-family:var(--mono);font-size:12px;color:#5b615d;min-height:18px;margin-top:12px}
+.wshgo{display:inline-block;background:#0e7c86;color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}
+.wshfoot{font-family:var(--mono);font-size:11px;color:#7a807c;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
+
+/* ===== AH: Octopus gate ===== */
+.gatwrap{background:#e8e9e4;border-radius:16px;padding:22px;color:#24282a}
+.gathead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.gathead h2{margin:0;font-size:24px;font-weight:700}
+.gatstage{position:relative;min-height:220px;background:#d5d8d3;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.gatreader{position:absolute;left:24px;top:50%;transform:translateY(-50%);width:86px;height:120px;background:#2c3136;border-radius:10px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff}
+.gatreader .grd{width:44px;height:30px;border-radius:5px;background:#0e7c86;display:grid;place-items:center;font-size:9px;font-weight:800}
+.gatscreen{font-family:var(--mono);font-size:14px;color:#ffd23e;min-height:20px;text-align:center}
+.gatgate{position:absolute;right:26px;top:20px;bottom:20px;width:130px}
+.gatgate .arm{position:absolute;top:50%;left:0;width:130px;height:12px;background:#c73e26;border-radius:6px;transform-origin:left center;transition:transform .45s ease;box-shadow:0 3px 6px rgba(0,0,0,.2)}
+.gatgate.open .arm{transform:rotate(-78deg)}
+.gatgate .pillar{position:absolute;right:0;top:0;bottom:0;width:22px;background:#4b5258;border-radius:6px}
+.gatcards{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.gatcard{min-height:40px;padding:8px 13px;border-radius:6px;border:1px solid #8a9398;background:#fff;color:#24282a;font-size:13px;font-weight:700;cursor:pointer}
+.gatcard:hover{background:#f3f8f6}
+.gatstatus{font-family:var(--mono);font-size:12px;color:#5b625f;min-height:18px;margin-top:10px}
+.gatgo{display:inline-block;background:#0e7c86;color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}
+.gatfoot{font-family:var(--mono);font-size:11px;color:#7a807c;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
+@media (max-width:640px){.gatgate{width:96px}.gatgate .arm{width:96px}}
+
+/* ===== AI: Camera ===== */
+.camwrap{max-width:560px;margin:0 auto;background:#1c1e22;border-radius:16px;padding:20px;color:#e8e4d8}
+.camhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.camhead h2{margin:0;font-size:22px;font-weight:700}
+.camhead span{font-family:var(--mono);font-size:11px;color:#ffd23e}
+.camview{position:relative;aspect-ratio:4/3;background:linear-gradient(170deg,#2b3a4a,#1d2733 60%,#3a3228);border-radius:8px;overflow:hidden}
+.camview.flash{filter:brightness(2.2)}
+.camview::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.06) 3px 4px)}
+.camgrid{position:absolute;inset:12%;border:1px solid rgba(255,255,255,.16);pointer-events:none}
+.camgrid::before,.camgrid::after{content:"";position:absolute;background:rgba(255,255,255,.16)}
+.camgrid::before{left:33.33%;right:33.33%;top:0;bottom:0;width:1px;margin:auto}
+.camgrid::after{top:33.33%;bottom:33.33%;left:0;right:0;height:1px;margin:auto}
+.camfocus{position:absolute;width:74px;height:74px;border:2px solid #ffd23e;transform:translate(-50%,-50%);pointer-events:none;transition:left .2s ease,top .2s ease}
+.camfocus.snap{animation:camsnap .45s ease}
+@keyframes camsnap{50%{width:46px;height:46px}}
+.camsubs{position:absolute;inset:0}
+.camsub{position:absolute;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.28);background:rgba(20,24,30,.55);color:#f2ecdd;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer}
+.camsub:hover{background:rgba(255,210,62,.25);border-color:#ffd23e}
+.camstatus{font-family:var(--mono);font-size:12px;color:#9aa6b8;min-height:18px;margin-top:12px}
+.camgo{display:inline-block;background:#ffd23e;color:#1c1e22;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:800}
+.camfoot{font-family:var(--mono);font-size:11px;color:#7d8aa0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
+
+/* ===== AJ: Maze ===== */
+.mazwrap{background:#ece7d8;border-radius:16px;padding:22px;display:flex;flex-direction:column;align-items:center}
+.mazhead{width:100%;max-width:360px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.mazhead h2{margin:0;font-size:22px;font-weight:800;color:#2b2718}
+.mazstatus{font-family:var(--mono);font-size:11px;color:#7a715a}
+.mazboard{display:grid;grid-template-columns:repeat(5,56px);grid-template-rows:repeat(5,56px);gap:2px;background:#c9c0a6;padding:3px;border-radius:6px}
+.mazcell{background:#f7f3e6;display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:#8a7450}
+.mazcell.wall{background:#4a3a20}
+.mazcell.me{background:#0e7c86;color:#fff}
+.mazpawn{font-size:20px;color:#ffd23e}
+.mazpad{display:grid;grid-template-columns:repeat(3,44px);gap:4px;margin-top:14px}
+.mazpad button{min-height:44px;border:1px solid #8a7450;background:#f7f3e6;color:#4a3a20;border-radius:6px;font-size:16px;cursor:pointer}
+.mazgo{display:inline-block;background:#0e7c86;color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;margin-top:10px}
+.mazfoot{font-family:var(--mono);font-size:11px;color:#8a7450;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
+
+/* ===== AK: Globe ===== */
+.globewrap{background:#15202b;border-radius:16px;padding:24px;color:#e8e4d8;display:flex;flex-direction:column;align-items:center}
+.globewrap h2{margin:0 0 4px;font-size:24px;font-weight:700}
+.globesub{margin:0 0 22px;font-size:13px;color:#8b9bab}
+.glosphere{width:260px;height:260px;border-radius:50%;position:relative;overflow:hidden;cursor:grab;touch-action:none;
+  background:radial-gradient(circle at 32% 28%,#3a93a8,#1d5c78 60%,#123a52);border:3px solid #7fb8c8;box-shadow:inset -22px -18px 40px rgba(0,0,0,.45),0 12px 30px rgba(0,0,0,.35)}
+.glosphere::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 42px,rgba(255,255,255,.14) 42px 43px),repeating-linear-gradient(0deg,transparent 0 50px,rgba(255,255,255,.12) 50px 51px);transform:translateX(var(--grot,0deg))}
+.glopin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:0;background:#ffd23e;color:#1b2b38;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 0 0 4px rgba(255,210,62,.35)}
+.glopin:hover{transform:translate(-50%,-50%) scale(1.2)}
+.glopin.demo{background:#8b9bab;box-shadow:0 0 0 4px rgba(139,155,171,.3)}
+.glostatus{font-family:var(--mono);font-size:12px;color:#9db8c8;min-height:18px;margin-top:18px}
+.glogo{display:inline-block;background:#ffd23e;color:#15202b;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:800}
+.globefoot{font-family:var(--mono);font-size:11px;color:#7d98a8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:16px}
+
+/* ===== AL: Fish tank ===== */
+.fiswrap{background:#1e2b2c;border-radius:16px;padding:20px;color:#e6efe9}
+.fishead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.fishead h2{margin:0;font-size:23px;font-weight:700}
+.fistank{position:relative;height:270px;border-radius:10px;background:linear-gradient(#8ac4d0,#3d7f92);border:6px solid #2c3f42;overflow:hidden}
+.fistank::after{content:"";position:absolute;bottom:0;left:0;right:0;height:26px;background:repeating-linear-gradient(90deg,#c9b78c 0 18px,#b8a276 18px 22px);z-index:0}
+.fish{position:absolute;z-index:1;border:0;padding:0;background:var(--fishc);color:#fff;border-radius:60% 40% 45% 55% / 55% 50% 50% 45%;width:92px;height:52px;cursor:pointer;font-size:13px;font-weight:800;box-shadow:0 4px 10px rgba(0,0,0,.2);animation:fishswim var(--dur,12s) linear infinite}
+.fish::after{content:"";position:absolute;right:-16px;top:12px;border-left:18px solid var(--fishc);border-top:14px solid transparent;border-bottom:14px solid transparent}
+.fish:hover{filter:brightness(1.15)}
+.fish.caught{animation:fishcatch .45s ease}
+@keyframes fishswim{0%{left:-110px;top:var(--fy,30%)}100%{left:calc(100% + 30px);top:var(--fy,30%)}}
+@keyframes fishcatch{50%{transform:scale(1.2) rotate(-10deg)}100%{transform:scale(.4) translateY(60px);opacity:0}}
+.fisstatus{font-family:var(--mono);font-size:12px;color:#a9c9c4;min-height:18px;margin-top:12px}
+.fisgo{display:inline-block;background:#e6efe9;color:#1e2b2c;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:800}
+.fisfoot{font-family:var(--mono);font-size:11px;color:#8aa9a4;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
+
+/* ===== AM: Red packet ===== */
+.rpkarea{background:#7d1c16;border-radius:18px;padding:28px;display:flex;flex-direction:column;align-items:center;color:#f9e4bd}
+.rpkarea h2{margin:0 0 4px;font-size:24px;font-weight:800}
+.rpksub{margin:0 0 22px;font-size:13px;color:#e0b28a}
+.rpkstage{position:relative;width:220px;height:290px}
+.rpkbody{position:absolute;inset:0;background:linear-gradient(160deg,#d83224,#a81c14);border-radius:12px;border:3px solid #f2c66d;box-shadow:0 14px 30px rgba(40,5,5,.4)}
+.rpkflap{position:absolute;top:0;left:0;right:0;height:105px;background:linear-gradient(#df3a2b,#c0251a);border-radius:12px 12px 50% 50%/12px 12px 30% 30%;border:3px solid #f2c66d;border-bottom:0;transform-origin:top center;transition:transform .45s ease;z-index:3}
+.rpkbody.open .rpkflap{transform:rotateX(165deg)}
+.rpkseal{position:absolute;top:78px;left:50%;transform:translateX(-50%);width:66px;height:66px;border-radius:50%;border:3px solid #f2c66d;background:#f2c66d;color:#7d1c16;font-size:26px;font-weight:800;cursor:pointer;z-index:4;transition:opacity .3s ease}
+.rpkbody.open .rpkseal{opacity:0;pointer-events:none}
+.rpkbody .rpkchar{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);font-size:44px;font-weight:800;color:#f2c66d}
+.rpk_note{position:absolute;left:50%;top:92px;transform:translateX(-50%);width:170px;background:#fdf4de;border-radius:8px;padding:14px 12px;text-align:center;color:#7d1c16;box-shadow:0 6px 16px rgba(0,0,0,.3);z-index:2;animation:rpkup .5s ease}
+@keyframes rpkup{from{transform:translate(-50%,40px);opacity:0}}
+.rpkwish{font-size:12px;font-weight:700;color:#b53b2a;letter-spacing:.1em}
+.rpkname{font-size:19px;font-weight:800;margin-top:4px}
+.rpkstatus{font-family:var(--mono);font-size:12px;color:#e0b28a;min-height:18px;margin-top:16px}
+.rpkgo{display:inline-block;background:#f2c66d;color:#7d1c16;text-decoration:none;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:800}
+.rpkfoot{font-family:var(--mono);font-size:11px;color:#e0b28a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:16px}
+
+/* ===== AN: Chalkboard ===== */
+.chkwrap{background:#6b4f35;border-radius:12px;padding:18px;box-shadow:0 14px 28px rgba(30,20,10,.3)}
+.chkboard{background:#22332d;border:8px solid #6b4f35;border-radius:6px;padding:24px 26px;color:#f2efe3;min-height:300px;position:relative}
+.chkboard::after{content:"";position:absolute;left:8%;bottom:8px;width:32%;height:12px;background:rgba(255,255,255,.08);border-radius:50%;filter:blur(3px)}
+.chkboard h2{margin:0 0 4px;font-size:28px;font-weight:700;letter-spacing:.04em}
+.chksub{margin:0 0 20px;font-family:var(--mono);font-size:11px;color:#b7c4b9;letter-spacing:.14em}
+.chkrow{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:13px 8px;border-bottom:1px dashed rgba(242,239,227,.22);cursor:pointer}
+.chkrow:hover{background:rgba(255,255,255,.06)}
+.chkrow.pick{background:rgba(255,255,255,.12)}
+.chkno{font-family:var(--mono);font-size:14px;color:#b7c4b9}
+.chkname{font-size:22px;font-weight:700;font-family:"Noto Sans HK",var(--sans)}
+.chkcode{font-family:var(--mono);font-size:11px;color:#b7c4b9}
+.chkmsg{font-family:var(--mono);font-size:12px;color:#d8e0d5;margin-top:16px;min-height:18px}
+.chkgo{display:inline-block;background:#f2efe3;color:#22332d;text-decoration:none;border-radius:6px;padding:8px 14px;font-size:13px;font-weight:800}
+.chkfoot{font-family:var(--mono);font-size:11px;color:#e0cbb0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px}
+@media (max-width:640px){.chkboard{padding:18px 14px}.chkname{font-size:18px}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
 <body>
 <div class="switchbar">
-  <div class="t">開 App — Layout 概念稿<small>同一批捷徑，三十個完全唔同嘅世界。「HKIA航班／六合彩」係示範資料，概念稿先用。</small></div>
+  <div class="t">開 App — Layout 概念稿<small>同一批捷徑，四十個完全唔同嘅世界。「HKIA航班／六合彩」係示範資料，概念稿先用。</small></div>
   <div class="seg" role="group" aria-label="概念切換">
     <button type="button" data-go="a" aria-pressed="true">A 出發板</button>
     <button type="button" data-go="b" aria-pressed="false">B 路線圖</button>
@@ -672,6 +845,16 @@ a.poststamp:hover{transform:rotate(-1.2deg) scale(1.02)}
     <button type="button" data-go="ab" aria-pressed="false">AB 鬧鐘</button>
     <button type="button" data-go="ac" aria-pressed="false">AC 求籤筒</button>
     <button type="button" data-go="ad" aria-pressed="false">AD 尋寶圖</button>
+    <button type="button" data-go="ae" aria-pressed="false">AE 櫃員機</button>
+    <button type="button" data-go="af" aria-pressed="false">AF 借書卡</button>
+    <button type="button" data-go="ag" aria-pressed="false">AG 洗衣機</button>
+    <button type="button" data-go="ah" aria-pressed="false">AH 八達通閘機</button>
+    <button type="button" data-go="ai" aria-pressed="false">AI 相機</button>
+    <button type="button" data-go="aj" aria-pressed="false">AJ 迷宮</button>
+    <button type="button" data-go="ak" aria-pressed="false">AK 地球儀</button>
+    <button type="button" data-go="al" aria-pressed="false">AL 魚缸</button>
+    <button type="button" data-go="am" aria-pressed="false">AM 利是封</button>
+    <button type="button" data-go="an" aria-pressed="false">AN 黑板</button>
   </div>
 </div>
 <main>
@@ -1239,19 +1422,203 @@ a.poststamp:hover{transform:rotate(-1.2deg) scale(1.02)}
       <div class="trsfoot"><span>紅 X = 真捷徑 · 掘到先開得</span><span>CONCEPT AD — NOT DEPLOYED</span></div>
     </div>
   </section>
+
+  <!-- AE -->
+  <section class="stage" id="stage-ae" aria-label="概念 AE 櫃員機">
+    <p class="note">引擎：銀行櫃員機。揀帳戶（即 app），螢幕讀卡後出「提取」掣，旁邊仲有出單口。</p>
+    <div class="atmwrap">
+      <div class="atmtop">SHORTCUT BANK · 24H</div>
+      <div class="atmbody">
+        <div class="atmscreen" id="atmScreen" role="status">INSERT CARD<br><span>請揀一張卡</span></div>
+        <div class="atmkeys">
+          <button type="button" class="atmopt" data-code="BUS·ETA" data-name="出行通HK" data-href="https://bmokpy.github.io/bus-eta/">出行通HK</button>
+          <button type="button" class="atmopt" data-code="TO·DO" data-name="待辦" data-href="https://bmokhermes.github.io/exp-todo-list/">待辦</button>
+          <button type="button" class="atmopt" data-code="HKG · 示範" data-name="HKIA航班">HKIA航班</button>
+          <button type="button" class="atmopt" data-code="MK6 · 示範" data-name="六合彩紀錄">六合彩</button>
+        </div>
+      </div>
+      <p class="atmstatus" id="atmStatus">等緊插卡</p>
+      <a class="atmgo" id="atmGo" href="#" hidden>提取 →</a>
+      <div class="atmslot">RECEIPT / CARD SLOT</div>
+      <div class="atmfoot"><span>提取 = 前往</span><span>CONCEPT AE — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- AF -->
+  <section class="stage" id="stage-af" aria-label="概念 AF 圖書館借書卡">
+    <p class="note">引擎：圖書館借書卡。每條捷徑係一行書目，撳一下蓋今日日期嘅借書印章，再「借走」。</p>
+    <div class="libwrap"><div class="libcard">
+      <div class="libhead"><h2>捷徑圖書館</h2><span>CARD NO. 001</span></div>
+      <div class="librows">
+        <div class="librow" data-name="出行通HK" data-href="https://bmokpy.github.io/bus-eta/"><span><span class="libname">出行通HK</span><br><span class="libcode">BUS·ETA · 巴士到站</span></span><span class="libdue">借出日期</span></div>
+        <div class="librow" data-name="待辦" data-href="https://bmokhermes.github.io/exp-todo-list/"><span><span class="libname">待辦</span><br><span class="libcode">TO·DO · 個人清單</span></span><span class="libdue">借出日期</span></div>
+        <div class="librow" data-name="HKIA航班"><span><span class="libname">HKIA航班</span><br><span class="libcode">HKG · 示範書目</span></span><span class="libdue">借出日期</span></div>
+        <div class="librow" data-name="六合彩紀錄"><span><span class="libname">六合彩紀錄</span><br><span class="libcode">MK6 · 示範書目</span></span><span class="libdue">借出日期</span></div>
+      </div>
+      <div class="libstamp" id="libStampDate">---- -- --</div>
+      <p class="libmsg" id="libMsg">撳一行蓋借書日期</p>
+      <a class="libgo" id="libGo" href="#" hidden>借走 →</a>
+    </div>
+    <div class="libfoot"><span>蓋印先借得走</span><span>CONCEPT AF — NOT DEPLOYED</span></div></div>
+  </section>
+
+  <!-- AG -->
+  <section class="stage" id="stage-ag" aria-label="概念 AG 洗衣機">
+    <p class="note">引擎：洗衣機。揀一個洗衣程序，滾筒真係轉，洗好先可以「晾衫」去 app。</p>
+    <div class="wshwrap">
+      <div class="wshhead"><h2>捷徑洗衣店</h2><span style="font-family:var(--mono);font-size:11px;color:#7a807c">40°C · 1200RPM</span></div>
+      <div class="wshpanel">
+        <div class="wshdrum" id="wshDrum"></div>
+        <div class="wshprogs">
+          <button type="button" class="wshprog" data-name="出行通HK" data-href="https://bmokpy.github.io/bus-eta/">快洗 · 出行通HK</button>
+          <button type="button" class="wshprog" data-name="待辦" data-href="https://bmokhermes.github.io/exp-todo-list/">標準 · 待辦</button>
+          <button type="button" class="wshprog" data-name="HKIA航班">示範 · HKG</button>
+          <button type="button" class="wshprog" data-name="六合彩紀錄">示範 · MK6</button>
+        </div>
+      </div>
+      <p class="wshstatus" id="wshStatus" role="status">揀一個程序</p>
+      <a class="wshgo" id="wshGo" href="#" hidden>晾衫 →</a>
+      <div class="wshfoot"><span>洗好先晾得</span><span>CONCEPT AG — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- AH -->
+  <section class="stage" id="stage-ah" aria-label="概念 AH 八達通閘機">
+    <p class="note">引擎：港鐵／巴士八達通閘機。揀張卡拍落讀卡器，「嗶」一聲閘桿抬起，先過閘去 app。</p>
+    <div class="gatwrap">
+      <div class="gathead"><h2>拍卡出發</h2><span style="font-family:var(--mono);font-size:11px;color:#7a807c">OCTOPUS READY</span></div>
+      <div class="gatstage">
+        <div class="gatreader"><span class="grd">八達通</span><span class="gatscreen" id="gatScreen">拍卡</span></div>
+        <div class="gatgate" id="gatGate"><span class="arm"></span><span class="pillar"></span></div>
+      </div>
+      <div class="gatcards">
+        <button type="button" class="gatcard" data-name="出行通HK" data-href="https://bmokpy.github.io/bus-eta/">拍卡 · 出行通HK</button>
+        <button type="button" class="gatcard" data-name="待辦" data-href="https://bmokhermes.github.io/exp-todo-list/">拍卡 · 待辦</button>
+        <button type="button" class="gatcard" data-name="HKIA航班">拍卡 · HKG 示範</button>
+        <button type="button" class="gatcard" data-name="六合彩紀錄">拍卡 · MK6 示範</button>
+      </div>
+      <p class="gatstatus" id="gatStatus" role="status">揀一張卡拍落讀卡器</p>
+      <a class="gatgo" id="gatGo" href="#" hidden>過閘 →</a>
+      <div class="gatfoot"><span>嗶一聲，閘先開</span><span>CONCEPT AH — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- AI -->
+  <section class="stage" id="stage-ai" aria-label="概念 AI 相機對焦">
+    <p class="note">引擎：相機觀景窗。撳景物對焦（黃框縮一下）、閃光燈一亮、影好先可以「攞相」。</p>
+    <div class="camwrap">
+      <div class="camhead"><h2>開 App 相機</h2><span>F2.8 · 1/60</span></div>
+      <div class="camview" id="camView">
+        <div class="camgrid"></div>
+        <div class="camfocus" id="camFocus" style="left:50%;top:50%"></div>
+        <div class="camsubs">
+          <button type="button" class="camsub" style="left:24%;top:28%" data-x="24" data-y="28" data-name="出行通HK" data-href="https://bmokpy.github.io/bus-eta/">出行通HK</button>
+          <button type="button" class="camsub" style="left:72%;top:36%" data-x="72" data-y="36" data-name="待辦" data-href="https://bmokhermes.github.io/exp-todo-list/">待辦</button>
+          <button type="button" class="camsub" style="left:30%;top:72%" data-x="30" data-y="72" data-name="HKIA航班">HKIA航班</button>
+          <button type="button" class="camsub" style="left:74%;top:74%" data-x="74" data-y="74" data-name="六合彩紀錄">六合彩</button>
+        </div>
+      </div>
+      <p class="camstatus" id="camStatus" role="status">揀個景物對焦</p>
+      <a class="camgo" id="camGo" href="#" hidden>攞相 →</a>
+      <div class="camfoot"><span>對焦 → 快門 → 攞相</span><span>CONCEPT AI — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- AJ -->
+  <section class="stage" id="stage-aj" aria-label="概念 AJ 迷宮">
+    <p class="note">引擎：5×5 迷宮。用方向鍵或螢幕掣行到終點先解鎖 app；行錯牆會擋住。</p>
+    <div class="mazwrap">
+      <div class="mazhead"><h2>捷徑迷宮</h2><span class="mazstatus" id="mazStatus" role="status">用方向鍵行</span></div>
+      <div class="mazboard" id="mazBoard"></div>
+      <div class="mazpad">
+        <span></span><button type="button" class="mazpad" data-m="[-1,0]" aria-label="上">↑</button><span></span>
+        <button type="button" class="mazpad" data-m="[0,-1]" aria-label="左">←</button><button type="button" class="mazpad" data-m="[1,0]" aria-label="下">↓</button><button type="button" class="mazpad" data-m="[0,1]" aria-label="右">→</button>
+      </div>
+      <a class="mazgo" id="mazGo" href="#" hidden>入去 →</a>
+      <div class="mazfoot"><span>終點 = 捷徑</span><span>CONCEPT AJ — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- AK -->
+  <section class="stage" id="stage-ak" aria-label="概念 AK 地球儀">
+    <p class="note">引擎：地球儀。拖住個球轉，撳上面嘅坐標圖釘去 app。經緯線同暗面用 CSS 做。</p>
+    <div class="globewrap">
+      <h2>捷徑地球儀</h2><p class="globesub">拖住轉，撳金黃圖釘降落。</p>
+      <div class="glosphere" id="gloSphere">
+        <button type="button" class="glopin" style="left:30%;top:38%" data-name="出行通HK" data-href="https://bmokpy.github.io/bus-eta/">行</button>
+        <button type="button" class="glopin" style="left:66%;top:60%" data-name="待辦" data-href="https://bmokhermes.github.io/exp-todo-list/">辦</button>
+        <button type="button" class="glopin demo" style="left:72%;top:28%" data-name="HKIA航班">飛</button>
+        <button type="button" class="glopin demo" style="left:24%;top:72%" data-name="六合彩紀錄">彩</button>
+      </div>
+      <p class="glostatus" id="gloStatus" role="status">拖地球儀或撳圖釘</p>
+      <a class="glogo" id="gloGo" href="#" hidden>降落 →</a>
+      <div class="globefoot"><span>金色 = 真捷徑</span><span>CONCEPT AK — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- AL -->
+  <section class="stage" id="stage-al" aria-label="概念 AL 魚缸">
+    <p class="note">引擎：魚缸。四條魚游嚟游去，撳一條撈起佢，先出「帶走」掣。</p>
+    <div class="fiswrap">
+      <div class="fishead"><h2>捷徑魚缸</h2><span style="font-family:var(--mono);font-size:11px;color:#8aa9a4">撳一條魚</span></div>
+      <div class="fistank">
+        <button type="button" class="fish" style="--fishc:#0e7c86;--fy:24%;--dur:13s;animation-delay:-2s" data-name="出行通HK" data-href="https://bmokpy.github.io/bus-eta/">出行通HK</button>
+        <button type="button" class="fish" style="--fishc:#c07f2a;--fy:54%;--dur:16s;animation-delay:-7s" data-name="待辦" data-href="https://bmokhermes.github.io/exp-todo-list/">待辦</button>
+        <button type="button" class="fish" style="--fishc:#5a7186;--fy:74%;--dur:11s;animation-delay:-4s" data-name="HKIA航班">HKIA航班</button>
+        <button type="button" class="fish" style="--fishc:#b0563a;--fy:40%;--dur:14s;animation-delay:-9s" data-name="六合彩紀錄">六合彩</button>
+      </div>
+      <p class="fisstatus" id="fisStatus" role="status">等緊撈邊條</p>
+      <a class="fisgo" id="fisGo" href="#" hidden>帶走 →</a>
+      <div class="fisfoot"><span>游緊嘅魚先撈到</span><span>CONCEPT AL — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- AM -->
+  <section class="stage" id="stage-am" aria-label="概念 AM 利是封">
+    <p class="note">引擎：利是封。撳金色封口拆開，隨機彈出一張寫住祝語同 app 名嘅利是，收下先去。</p>
+    <div class="rpkarea">
+      <h2>開 App 利是</h2><p class="rpksub">拆開一份，睇下今日去邊。</p>
+      <div class="rpkstage">
+        <div class="rpkbody" id="rpkEnv">
+          <div class="rpkflap"></div>
+          <button type="button" class="rpkseal" id="rpkSeal" aria-label="拆開利是封">開</button>
+          <span class="rpkchar">福</span>
+          <div class="rpk_note" id="rpkNote" hidden><div class="rpkwish" id="rpkWish">一路順風</div><div class="rpkname" id="rpkName">出行通HK</div></div>
+        </div>
+      </div>
+      <p class="rpkstatus" id="rpkStatus" role="status">撳「開」拆利是</p>
+      <a class="rpkgo" id="rpkGo" href="#" hidden>收下 →</a>
+      <div class="rpkfoot"><span>隨機派一份 · 每個封只拆一次</span><span>CONCEPT AM — NOT DEPLOYED</span></div>
+    </div>
+  </section>
+
+  <!-- AN -->
+  <section class="stage" id="stage-an" aria-label="概念 AN 粉筆黑板">
+    <p class="note">引擎：課室粉筆黑板。手寫字一排排，撳一行擦亮佢再「交功課」。</p>
+    <div class="chkwrap"><div class="chkboard">
+      <h2>今日功課</h2><p class="chksub">CHALKBOARD · 撳一行交功課</p>
+      <div class="chkrow" data-name="出行通HK" data-href="https://bmokpy.github.io/bus-eta/"><span class="chkno">01</span><span class="chkname">出行通HK</span><span class="chkcode">BUS·ETA</span></div>
+      <div class="chkrow" data-name="待辦" data-href="https://bmokhermes.github.io/exp-todo-list/"><span class="chkno">02</span><span class="chkname">待辦</span><span class="chkcode">TO·DO</span></div>
+      <div class="chkrow" data-name="HKIA航班"><span class="chkno">03</span><span class="chkname">HKIA航班</span><span class="chkcode">示範</span></div>
+      <div class="chkrow" data-name="六合彩紀錄"><span class="chkno">04</span><span class="chkname">六合彩紀錄</span><span class="chkcode">示範</span></div>
+      <p class="chkmsg" id="chkMsg">揀一行</p>
+      <a class="chkgo" id="chkGo" href="#" hidden>交功課 →</a>
+    </div>
+    <div class="chkfoot"><span>擦亮 = 揀中</span><span>CONCEPT AN — NOT DEPLOYED</span></div></div>
+  </section>
 </main>
 <script>
 (function(){
   var btns=[].slice.call(document.querySelectorAll('[data-go]'));
   function go(id){
     btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.go===id));});
-    ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z','aa','ab','ac','ad'].forEach(function(k){document.getElementById('stage-'+k).classList.toggle('active', k===id);});
+    ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z','aa','ab','ac','ad','ae','af','ag','ah','ai','aj','ak','al','am','an'].forEach(function(k){document.getElementById('stage-'+k).classList.toggle('active', k===id);});
     if(id==='n') setTimeout(tvNow, 0);
     if(location.hash !== '#'+id) history.replaceState(null,'','#'+id);
   }
   btns.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go);});});
   var h=(location.hash||'#a').slice(1);
-  if(['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z','aa','ab','ac','ad'].indexOf(h)>=0 && h!=='a') go(h);
+  if(['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z','aa','ab','ac','ad','ae','af','ag','ah','ai','aj','ak','al','am','an'].indexOf(h)>=0 && h!=='a') go(h);
   [].forEach.call(document.querySelectorAll('.dkey'), function(k){
     k.addEventListener('click', function(){
       var scr=document.getElementById('dialScreen');
@@ -1740,6 +2107,221 @@ a.poststamp:hover{transform:rotate(-1.2deg) scale(1.02)}
       x.classList.add('found');
       note.textContent = x.dataset.href ? '挖到寶：「'+x.dataset.name+'」' : '「'+x.dataset.name+'」係示範寶藏';
       if(x.dataset.href){ go.textContent = '開箱：'+x.dataset.name+' →'; go.href = x.dataset.href; go.hidden = false; }
+    });
+  });
+  /* --- AE ATM --- */
+  var atmBusy = false;
+  [].forEach.call(document.querySelectorAll('.atmopt'), function(b){
+    b.addEventListener('click', function(){
+      if(atmBusy) return;
+      atmBusy = true;
+      var scr = document.getElementById('atmScreen');
+      var st = document.getElementById('atmStatus');
+      var go = document.getElementById('atmGo');
+      go.hidden = true;
+      scr.innerHTML = 'READING CARD …';
+      st.textContent = '讀緊卡 …';
+      setTimeout(function(){
+        scr.innerHTML = '<b>'+b.dataset.name+'</b><br><span>'+b.dataset.code+'</span>';
+        st.textContent = b.dataset.href ? '選「提取」拎走' : '「'+b.dataset.name+'」係示範戶口';
+        if(b.dataset.href){ go.textContent = '提取：'+b.dataset.name+' →'; go.href = b.dataset.href; go.hidden = false; }
+        atmBusy = false;
+      }, 650);
+    });
+  });
+  /* --- AF library card --- */
+  [].forEach.call(document.querySelectorAll('.librow'), function(r){
+    r.addEventListener('click', function(){
+      document.querySelectorAll('.librow').forEach(function(x){ x.classList.remove('stamped'); });
+      r.classList.add('stamped');
+      var d = new Date();
+      var ds = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      document.getElementById('libStampDate').textContent = ds;
+      document.getElementById('libMsg').textContent = '蓋咗今日日期：'+r.dataset.name;
+      var go = document.getElementById('libGo');
+      go.hidden = !r.dataset.href;
+      if(r.dataset.href){ go.textContent = '借走：'+r.dataset.name+' →'; go.href = r.dataset.href; }
+    });
+  });
+  /* --- AG washing machine --- */
+  var wshBusy = false;
+  [].forEach.call(document.querySelectorAll('.wshprog'), function(b){
+    b.addEventListener('click', function(){
+      if(wshBusy) return;
+      wshBusy = true;
+      var drum = document.getElementById('wshDrum');
+      var st = document.getElementById('wshStatus');
+      var go = document.getElementById('wshGo');
+      go.hidden = true; drum.classList.add('spin');
+      st.textContent = '洗衣中：'+b.dataset.name+' …';
+      setTimeout(function(){
+        drum.classList.remove('spin');
+        st.textContent = b.dataset.href ? '洗好啦 — 晾「'+b.dataset.name+'」' : '「'+b.dataset.name+'」係示範程序';
+        if(b.dataset.href){ go.textContent = '晾衫：'+b.dataset.name+' →'; go.href = b.dataset.href; go.hidden = false; }
+        wshBusy = false;
+      }, 1600);
+    });
+  });
+  /* --- AH Octopus gate --- */
+  var gatBusy = false;
+  [].forEach.call(document.querySelectorAll('.gatcard'), function(b){
+    b.addEventListener('click', function(){
+      if(gatBusy) return;
+      gatBusy = true;
+      var gate = document.getElementById('gatGate');
+      var scr = document.getElementById('gatScreen');
+      var st = document.getElementById('gatStatus');
+      var go = document.getElementById('gatGo');
+      go.hidden = true; gate.classList.remove('open');
+      scr.textContent = '拍卡 …';
+      st.textContent = '等閘機確認 …';
+      setTimeout(function(){
+        scr.textContent = '嗶！';
+        gate.classList.add('open');
+        st.textContent = b.dataset.href ? '閘開咗 — 過閘去「'+b.dataset.name+'」' : '「'+b.dataset.name+'」係示範目的地';
+        if(b.dataset.href){ go.textContent = '過閘：'+b.dataset.name+' →'; go.href = b.dataset.href; go.hidden = false; }
+        gatBusy = false;
+      }, 650);
+    });
+  });
+  /* --- AI camera --- */
+  [].forEach.call(document.querySelectorAll('.camsub'), function(b){
+    b.addEventListener('click', function(){
+      var box = document.getElementById('camFocus');
+      var st = document.getElementById('camStatus');
+      var go = document.getElementById('camGo');
+      go.hidden = true;
+      var vf = document.getElementById('camView');
+      box.style.left = b.dataset.x + '%'; box.style.top = b.dataset.y + '%';
+      box.classList.remove('snap'); void box.offsetWidth; box.classList.add('snap');
+      st.textContent = '對焦中：'+b.dataset.name+' …';
+      setTimeout(function(){
+        vf.classList.add('flash');
+        setTimeout(function(){ vf.classList.remove('flash'); }, 220);
+        st.textContent = b.dataset.href ? '影好啦 — ' + b.dataset.name : '「'+b.dataset.name+'」係示範景物';
+        if(b.dataset.href){ go.textContent = '攞相：'+b.dataset.name+' →'; go.href = b.dataset.href; go.hidden = false; }
+      }, 500);
+    });
+  });
+  /* --- AJ maze --- */
+  var mazMap = [
+    'S..#.',
+    '.##..',
+    '.....',
+    '.#..#',
+    '..#G.'
+  ];
+  var mazPos = {r:0,c:0}, mazBusy = false;
+  var mazGoals = {'2,4':{n:'出行通HK',href:'https://bmokpy.github.io/bus-eta/'},
+                  '4,4':{n:'待辦',href:'https://bmokhermes.github.io/exp-todo-list/'},
+                  '1,4':{n:'HKIA航班 · 示範',href:''}};
+  function mazDraw(){
+    var board = document.getElementById('mazBoard'); if(!board) return;
+    var html = '';
+    for(var r=0;r<5;r++){
+      for(var c=0;c<5;c++){
+        var ch = mazMap[r][c];
+        var cls = 'mazcell' + (ch==='#'?' wall':'') + (r===mazPos.r&&c===mazPos.c?' me':'');
+        var inner = '';
+        if(ch==='S') inner = '<span>S</span>';
+        if(ch==='G') inner = '<span>終</span>';
+        if(r===mazPos.r&&c===mazPos.c) inner = '<span class="mazpawn">●</span>';
+        html += '<div class="'+cls+'">'+inner+'</div>';
+      }
+    }
+    board.innerHTML = html;
+  }
+  function mazMove(dr,dc){
+    if(mazBusy) return;
+    var nr = mazPos.r+dr, nc = mazPos.c+dc;
+    if(nr<0||nr>4||nc<0||nc>4||mazMap[nr][nc]==='#') return;
+    mazPos = {r:nr,c:nc}; mazDraw();
+    var goal = mazGoals[nr+','+nc];
+    if(goal){
+      mazBusy = true;
+      document.getElementById('mazStatus').textContent = '行到「'+goal.n+'」！';
+      var go = document.getElementById('mazGo');
+      go.hidden = !goal.href;
+      if(goal.href){ go.textContent = '入去：'+goal.n+' →'; go.href = goal.href; }
+      setTimeout(function(){ mazBusy = false; }, 400);
+    } else {
+      document.getElementById('mazStatus').textContent = '行緊 … 用方向鍵搵終點';
+    }
+  }
+  document.addEventListener('keydown', function(e){
+    if(!document.getElementById('stage-aj').classList.contains('active')) return;
+    if(e.isComposing || e.keyCode===229) return;
+    var m = {ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
+    if(m){ e.preventDefault(); mazMove(m[0],m[1]); }
+  });
+  [].forEach.call(document.querySelectorAll('.mazpad'), function(b){
+    b.addEventListener('click', function(){ var m = JSON.parse(b.dataset.m); mazMove(m[0],m[1]); });
+  });
+  /* --- AK globe --- */
+  var gloRot = 0, gloBusy = false;
+  var gloSphere = document.getElementById('gloSphere');
+  var gloDrag = false, gloX = 0;
+  gloSphere.addEventListener('pointerdown', function(e){ gloDrag = true; gloX = e.clientX; gloSphere.setPointerCapture(e.pointerId); });
+  gloSphere.addEventListener('pointermove', function(e){ if(!gloDrag) return; gloRot += (e.clientX - gloX)*0.5; gloX = e.clientX; gloSphere.style.setProperty('--grot', gloRot+'deg'); });
+  gloSphere.addEventListener('pointerup', function(){ gloDrag = false; });
+  [].forEach.call(document.querySelectorAll('.glopin'), function(b){
+    b.addEventListener('click', function(){
+      var st = document.getElementById('gloStatus');
+      var go = document.getElementById('gloGo');
+      go.hidden = true;
+      st.textContent = b.dataset.href ? '飛去「'+b.dataset.name+'」' : '「'+b.dataset.name+'」係示範座標';
+      if(b.dataset.href){ go.textContent = '降落：'+b.dataset.name+' →'; go.href = b.dataset.href; go.hidden = false; }
+    });
+  });
+  /* --- AL fish tank --- */
+  var fisBusy = false;
+  [].forEach.call(document.querySelectorAll('.fish'), function(b){
+    b.addEventListener('click', function(){
+      if(fisBusy) return;
+      fisBusy = true;
+      var st = document.getElementById('fisStatus');
+      var go = document.getElementById('fisGo');
+      go.hidden = true;
+      b.classList.add('caught');
+      st.textContent = '撈到「'+b.dataset.name+'」 …';
+      setTimeout(function(){
+        b.classList.remove('caught');
+        st.textContent = b.dataset.href ? '撈到啦：'+b.dataset.name : '「'+b.dataset.name+'」係示範魚';
+        if(b.dataset.href){ go.textContent = '帶走：'+b.dataset.name+' →'; go.href = b.dataset.href; go.hidden = false; }
+        fisBusy = false;
+      }, 500);
+    });
+  });
+  /* --- AM red packet --- */
+  var rpkOpen = false;
+  document.getElementById('rpkSeal').addEventListener('click', function(){
+    if(rpkOpen) return;
+    rpkOpen = true;
+    document.getElementById('rpkEnv').classList.add('open');
+    document.getElementById('rpkNote').hidden = false;
+    document.getElementById('rpkStatus').textContent = '拆開利是 — 隨機一份心意';
+    var opts = [
+      {n:'出行通HK', href:'https://bmokpy.github.io/bus-eta/', k:'一路順風'},
+      {n:'待辦', href:'https://bmokhermes.github.io/exp-todo-list/', k:'事事有數'},
+      {n:'HKIA航班', href:'', k:'示範利是'},
+      {n:'六合彩紀錄', href:'', k:'示範利是'}
+    ];
+    var r = opts[Math.floor(Math.random()*opts.length)];
+    document.getElementById('rpkWish').textContent = r.k;
+    document.getElementById('rpkName').textContent = r.n;
+    var go = document.getElementById('rpkGo');
+    go.hidden = !r.href;
+    if(r.href){ go.textContent = '收下：'+r.n+' →'; go.href = r.href; }
+  });
+  /* --- AN chalkboard --- */
+  [].forEach.call(document.querySelectorAll('.chkrow'), function(r){
+    r.addEventListener('click', function(){
+      document.querySelectorAll('.chkrow').forEach(function(x){ x.classList.remove('pick'); });
+      r.classList.add('pick');
+      document.getElementById('chkMsg').textContent = r.dataset.href ? '擦亮咗：'+r.dataset.name : '「'+r.dataset.name+'」係示範功課';
+      var go = document.getElementById('chkGo');
+      go.hidden = !r.dataset.href;
+      if(r.dataset.href){ go.textContent = '交功課：'+r.dataset.name+' →'; go.href = r.dataset.href; }
     });
   });
   function tick(){
